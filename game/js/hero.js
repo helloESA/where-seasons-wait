@@ -1,4 +1,4 @@
-// hero.js — the last Seasonkeeper (adult, heroic) and her great stag.
+// hero.js — the last Seasonkeeper (adult, heroic), and her great stag.
 (function () {
   const M = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r ?? 0.85, flatShading: true });
   const INDIGO = 0x2c3464, INDIGO_D = 0x1e2448, BRONZE = 0xc98f3e, SCARF = 0xb83a2e, CREAM = 0xf2e3c2;

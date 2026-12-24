@@ -1,4 +1,4 @@
-// valley.js — four-season valley: biomes, exchange towers, statues, routes that open.
+// valley.js — four-season valley: biomes, exchange towers, statues, and routes that open.
 (function () {
   const M = (c, r) => new THREE.MeshStandardMaterial({ color: c, roughness: r ?? 0.9, flatShading: true });
   const rand = (() => { let s = 20261224; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();

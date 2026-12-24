@@ -1,4 +1,4 @@
-// WHERE SEASONS WAIT — make.fun hand-in (Node 22, standard library only).
+// WHERE SEASONS WAIT — make.fun hand-in (Node 22; standard library only).
 // Four season isles, a stag, a boat and a fogged map: the game is this
 // directory's game/ folder, static files a desktop browser loads offline
 // (Three.js vendored under game/vendor/three.min.js, fonts and source under

@@ -1,4 +1,4 @@
-// main.js — WHERE SEASONS WAIT: carry each swapped season home, routes open.
+// main.js — WHERE SEASONS WAIT: carry each swapped season home; routes open.
 (function () {
   const params = new URLSearchParams(location.search);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
