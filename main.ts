@@ -1,13 +1,11 @@
-// WHERE SEASONS WAIT — make.fun hand-in (Node 22; standard library only).
-// Four season isles, a stag, a boat and a fogged map: the game is this
-// directory's game/ folder, static files a desktop browser loads offline
-// (Three.js vendored under game/vendor/three.min.js, fonts and source under
-// game/, no network request). This program copies game/ and screenshots/
-// to /output and writes /output/dossier.json with the vendored make.fun
-// library, exactly as the kit requires.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
+// WHERE SEASONS WAIT — entry hand-in for make.fun (Node 22, stdlib only).
+// The game itself lives in game/: four season isles, one stag, one boat,
+// a fogged map, static files a desktop browser runs offline. Three.js is
+// vendored at game/vendor/three.min.js and nothing reaches the network.
+// Running this file copies game/ and screenshots/ into /output and writes
+// /output/dossier.json through the vendored make.fun library, as the kit
+// asks. Locally, `node serve.ts` serves it at http://localhost:8080, and
+// MAKEFUN_OUTPUT_DIR can stand in for /output outside the grader:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
