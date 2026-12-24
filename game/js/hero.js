@@ -8,8 +8,8 @@
     // Long split coat: tapered body + two flaring back panels.
     const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 1.02, 2.5, 10), M(INDIGO));
     coat.position.y = 1.85; coat.castShadow = true; g.add(coat);
-    const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.66, 1.05, 10), M(INDIGO_D));
-    chest.position.y = 3.45; chest.castShadow = true; g.add(chest);
+    const chest = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.72, 1.05, 10), M(INDIGO_D));
+    chest.scale.set(1.3, 1, 0.95); chest.position.y = 3.45; chest.castShadow = true; g.add(chest);
     const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.74, 0.34, 10), M(BRONZE, 0.5));
     belt.position.y = 2.92; g.add(belt);
     parts.panels = [];
@@ -25,9 +25,11 @@
     const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.72, 0.62, 10, 1, true), M(INDIGO_D));
     collar.position.y = 4.12; g.add(collar);
     const pauldron = new THREE.Mesh(new THREE.SphereGeometry(0.52, 12, 8), M(BRONZE, 0.45));
-    pauldron.scale.set(1.15, 0.62, 1.15); pauldron.position.set(-0.72, 3.86, 0); pauldron.castShadow = true; g.add(pauldron);
+    pauldron.scale.set(1.35, 0.7, 1.3); pauldron.position.set(-0.88, 3.9, 0); pauldron.castShadow = true; g.add(pauldron);
+    const pauldron2 = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), M(INDIGO_D));
+    pauldron2.scale.set(1.25, 0.65, 1.2); pauldron2.position.set(0.88, 3.88, 0); g.add(pauldron2);
     // Head, long braid with four season cords.
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 14), M(0xe8b48e, 0.65));
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14), M(0xe8b48e, 0.65));
     head.position.y = 4.55; head.castShadow = true; g.add(head);
     const hair = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 12), M(0x2a2038));
     hair.scale.set(1, 0.92, 1); hair.position.set(0, 4.68, 0.1); g.add(hair);
@@ -44,14 +46,14 @@
     scarfRing.position.y = 4.18; scarfRing.rotation.x = Math.PI / 2.15; g.add(scarfRing);
     parts.scarf = new THREE.Group();
     for (let i = 0; i < 5; i++) {
-      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.52 - i * 0.05, 0.1, 0.85), M(i % 2 ? 0xa83228 : SCARF));
-      seg.position.set(0, -i * 0.17, 0.45 + i * 0.72); seg.rotation.x = 0.22; seg.castShadow = true; parts.scarf.add(seg);
+      const seg = new THREE.Mesh(new THREE.BoxGeometry(0.4 - i * 0.04, 0.09, 0.62), M(i % 2 ? 0xa83228 : SCARF));
+      seg.position.set(-i * 0.09, -i * 0.3, 0.4 + i * 0.5); seg.rotation.x = 0.5; seg.rotation.y = 0.18; seg.castShadow = true; parts.scarf.add(seg);
     }
-    parts.scarf.position.set(-0.28, 4.05, 0.3); g.add(parts.scarf);
+    parts.scarf.position.set(-0.62, 4.05, 0.18); parts.scarf.rotation.y = 0.55; g.add(parts.scarf);
     // Glass season-core on her back, glowing autumn.
     const core = new THREE.Mesh(new THREE.SphereGeometry(0.42, 18, 14),
       new THREE.MeshStandardMaterial({ color: 0xffb35e, emissive: 0xe06a2c, emissiveIntensity: 1.5, roughness: 0.2 }));
-    core.position.set(0, 3.35, 0.72); g.add(core); parts.core = core;
+    core.position.set(0, 3.35, 0.88); core.scale.setScalar(1.18); g.add(core); parts.core = core;
     const cage = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 8, 20), M(BRONZE, 0.45));
     cage.position.copy(core.position); g.add(cage);
     // Arms: right hand holds the banner staff, left arm free.
@@ -68,18 +70,18 @@
     const staff = new THREE.Group();
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 5.6, 8), M(0x5a4030));
     pole.position.y = 2.8; pole.castShadow = true; staff.add(pole);
-    const cross = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.7, 8), M(BRONZE, 0.5));
+    const cross = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.25, 8), M(BRONZE, 0.5));
     cross.rotation.z = Math.PI / 2; cross.position.y = 5.25; staff.add(cross);
-    parts.banner = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.1, 6, 1),
+    parts.banner = new THREE.Mesh(new THREE.PlaneGeometry(1.05, 1.55, 6, 1),
       new THREE.MeshStandardMaterial({ color: 0xe06a2c, side: THREE.DoubleSide, roughness: 0.8, emissive: 0x8a3a14, emissiveIntensity: 0.35 }));
-    parts.banner.position.set(0, 4.15, 0.02); staff.add(parts.banner);
+    parts.banner.position.set(0, 4.35, 0.02); staff.add(parts.banner);
     const emblem = new THREE.Mesh(new THREE.CircleGeometry(0.42, 20),
       new THREE.MeshBasicMaterial({ color: 0xffe9bd, side: THREE.DoubleSide }));
-    emblem.position.set(0, 4.45, 0.05); staff.add(emblem);
+    emblem.position.set(0, 4.55, 0.05); emblem.scale.setScalar(0.75); staff.add(emblem);
     parts.bells = [];
     for (let i = 0; i < 4; i++) {
       const bell = new THREE.Mesh(new THREE.SphereGeometry(0.15, 10, 8), M(BRONZE, 0.35));
-      bell.position.set(-0.72 + i * 0.48, 4.98, 0); staff.add(bell); parts.bells.push(bell);
+      bell.position.set(-0.54 + i * 0.36, 4.98, 0); staff.add(bell); parts.bells.push(bell);
     }
     staff.position.set(1.08, 0.1, 0.15); staff.rotation.z = -0.05; g.add(staff); parts.staff = staff;
     // Boots below the coat hem.
@@ -94,7 +96,7 @@
   };
 
   window.buildStag = function () {
-    const g = new THREE.Group(); const parts = { legs: [] };
+    const g = new THREE.Group(); const parts = { legs: [], antlerLeaves: [] };
     const hide = M(0x8a6248), dark = M(0x6e4a34);
     const body = new THREE.Mesh(new THREE.SphereGeometry(1.55, 18, 14), hide);
     body.scale.set(1.55, 1, 0.92); body.position.y = 2.75; body.castShadow = true; g.add(body);
@@ -102,24 +104,25 @@
     chest.position.set(1.85, 2.95, 0); chest.castShadow = true; g.add(chest);
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.78, 1.9, 10), hide);
     neck.position.set(2.55, 3.9, 0); neck.rotation.z = -0.55; neck.castShadow = true; g.add(neck);
+    const headG = new THREE.Group(); headG.position.set(2.9, 4.35, 0); g.add(headG); parts.head = headG;
     const head = new THREE.Mesh(new THREE.SphereGeometry(0.72, 14, 12), hide);
-    head.scale.set(1.35, 0.9, 0.8); head.position.set(3.55, 4.75, 0); head.castShadow = true; g.add(head);
+    head.scale.set(1.35, 0.9, 0.8); head.position.set(0.65, 0.4, 0); head.castShadow = true; headG.add(head);
     const muzzle = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.44, 0.95, 8), dark);
-    muzzle.rotation.z = Math.PI / 2.2; muzzle.position.set(4.45, 4.5, 0); g.add(muzzle);
+    muzzle.rotation.z = Math.PI / 2.2; muzzle.position.set(1.55, 0.15, 0); headG.add(muzzle);
     for (const side of [-1, 1]) {
       const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.85, 6), dark);
-      ear.position.set(3.15, 5.25, side * 0.55); ear.rotation.x = side * 0.8; g.add(ear);
+      ear.position.set(0.25, 0.9, side * 0.55); ear.rotation.x = side * 0.8; headG.add(ear);
       // Branching antlers carrying blossom and autumn leaves at once.
       const antler = new THREE.Group();
-      const main = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.13, 2.5, 6), M(0xe8dcc0));
-      main.position.y = 1.2; main.rotation.z = 0.42; antler.add(main);
+      const main = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.11, 2.3, 6), M(0xe8dcc0));
+      main.position.set(-0.35, 1.05, 0); main.rotation.z = 0.38; antler.add(main);
       for (let i = 0; i < 4; i++) {
         const tine = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 1.05 - i * 0.14, 5), M(0xe8dcc0));
-        tine.position.set(-0.32 - i * 0.3, 0.75 + i * 0.52, 0); tine.rotation.z = -0.55; antler.add(tine);
-        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.24, 0), M([0xf2a7c3, 0xe06a2c, 0xf2b13c, 0x7ec850][i]));
-        leaf.position.set(-0.75 - i * 0.3, 1.15 + i * 0.52, 0.12); antler.add(leaf);
+        tine.position.set(-0.55 - i * 0.26, 0.7 + i * 0.48, 0); tine.rotation.z = -0.35; antler.add(tine);
+        const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(0.15, 0), M([0xf2a7c3, 0xe06a2c, 0xf2b13c, 0x7ec850][i]));
+        leaf.position.set(-0.85 - i * 0.26, 1.05 + i * 0.48, 0.12); antler.add(leaf); parts.antlerLeaves.push(leaf);
       }
-      antler.position.set(3.3, 5.3, side * 0.42); antler.rotation.x = side * 0.34; g.add(antler);
+      antler.position.set(0.4, 0.95, side * 0.42); antler.rotation.x = side * 0.34; antler.scale.setScalar(1.25); headG.add(antler);
     }
     for (const [lx, lz] of [[1.55, 0.62], [1.55, -0.62], [-1.65, 0.62], [-1.65, -0.62]]) {
       const leg = new THREE.Group();

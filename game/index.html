@@ -11,49 +11,68 @@
 html,body{width:100%;height:100%;overflow:hidden;background:#1b2440;font-family:Nunito,sans-serif}
 #scene{position:absolute;inset:0}
 canvas.webgl{display:block}
-.panel{background:linear-gradient(160deg,rgba(24,30,58,.88),rgba(38,32,64,.86));border:2px solid rgba(216,164,90,.85);border-radius:14px;box-shadow:0 4px 18px rgba(10,10,30,.45),inset 0 1px 0 rgba(255,230,180,.35);color:#f6ecd8}
-#minimapWrap{position:absolute;top:12px;left:12px;width:118px;padding:6px 6px 4px;text-align:center}
-#minimap{width:104px;height:104px;border-radius:50%;border:2px solid rgba(216,164,90,.9);display:block;margin:0 auto}
-#minimapWrap .cap{font-family:Fredoka;font-size:10px;letter-spacing:1.5px;color:#e8cf9e;margin-top:3px}
-#compass{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:5px 18px;font-family:Fredoka;font-size:13px;letter-spacing:6px;color:#e8cf9e;white-space:nowrap}
-#compass b{color:#fff;font-size:15px}
-#task{position:absolute;top:12px;right:12px;width:238px;padding:10px 13px 9px}
-#task .kicker{font-family:Fredoka;font-size:10px;letter-spacing:2.5px;color:#f0b35e}
-#task h1{font-family:Fredoka;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 3px;font-weight:600}
-#task p{font-size:12px;line-height:1.35;color:#e9dcbf}
-#task .dist{margin-top:6px;display:inline-block;background:rgba(240,179,94,.18);border:1px solid rgba(240,179,94,.7);border-radius:999px;padding:2px 10px;font-family:Fredoka;font-size:12px;color:#ffd98f}
-#title{position:absolute;left:14px;bottom:52px;color:#fff;text-shadow:0 2px 10px rgba(20,16,50,.8);pointer-events:none}
-#title .name{font-family:Fredoka;font-size:30px;letter-spacing:1px;line-height:1}
-#title .sub{font-size:12.5px;color:#ffe9bd;margin-top:3px;font-weight:700}
-#controls{position:absolute;left:12px;bottom:12px;padding:6px 13px;font-size:12px;font-weight:700;color:#f0e2c4}
-#controls b{color:#ffd98f;font-family:Fredoka;letter-spacing:.5px}
-#seasons{position:absolute;right:12px;bottom:12px;padding:8px 12px 7px;text-align:center}
-#seasons .row{display:flex;gap:9px}
-.season{width:26px;height:26px;transform:rotate(45deg);border-radius:6px;border:2px solid rgba(255,240,210,.75);opacity:.45}
-.season.lit{opacity:1;box-shadow:0 0 12px rgba(255,210,130,.9)}
-#seasons .cap{font-family:Fredoka;font-size:9.5px;letter-spacing:1.6px;color:#e8cf9e;margin-top:7px}
-#mock{position:absolute;right:14px;bottom:96px;font-family:Fredoka;font-size:10px;letter-spacing:2px;color:rgba(255,244,220,.85);text-shadow:0 1px 6px rgba(20,16,50,.9)}
+.panel{background:linear-gradient(160deg,rgba(24,30,58,.86),rgba(38,32,64,.84));border:2px solid rgba(216,164,90,.85);border-radius:12px;box-shadow:0 4px 16px rgba(10,10,30,.45);color:#f6ecd8}
+#minimapWrap{position:absolute;top:10px;left:10px;width:92px;padding:5px 5px 3px;text-align:center}
+#minimap{width:80px;height:80px;border-radius:50%;border:2px solid rgba(216,164,90,.9);display:block;margin:0 auto}
+#minimapWrap .cap{font-family:Fredoka;font-size:8.5px;letter-spacing:1.4px;color:#e8cf9e;margin-top:2px}
+#compass{position:absolute;top:10px;left:50%;transform:translateX(-50%);padding:3px 14px;font-family:Fredoka;font-size:11px;letter-spacing:5px;color:#e8cf9e;white-space:nowrap}
+#compass b{color:#fff;font-size:13px}
+#task{position:absolute;top:10px;right:10px;width:196px;padding:8px 11px 7px}
+#task .kicker{font-family:Fredoka;font-size:9px;letter-spacing:2.2px;color:#f0b35e}
+#task h1{font-family:Fredoka;font-size:15px;line-height:1.15;color:#fff;margin:2px 0;font-weight:600}
+#task p{font-size:11px;line-height:1.3;color:#e9dcbf}
+#task .dist{margin-top:5px;display:inline-block;background:rgba(240,179,94,.18);border:1px solid rgba(240,179,94,.7);border-radius:999px;padding:1px 9px;font-family:Fredoka;font-size:11px;color:#ffd98f}
+#title{position:absolute;left:14px;bottom:14px;color:#fff;text-shadow:0 2px 10px rgba(20,16,50,.85);pointer-events:none}
+#title .name{font-family:Fredoka;font-size:27px;letter-spacing:1px;line-height:1}
+#title .sub{font-size:12px;color:#ffe9bd;margin-top:3px;font-weight:700}
+#seasons{position:absolute;right:10px;bottom:10px;padding:6px 10px 5px;text-align:center}
+#seasons .row{display:flex;gap:8px}
+.season{width:20px;height:20px;transform:rotate(45deg);border-radius:5px;border:2px solid rgba(255,240,210,.75);opacity:.4}
+.season.lit{opacity:1;box-shadow:0 0 11px rgba(255,210,130,.95)}
+#seasons .cap{font-family:Fredoka;font-size:8.5px;letter-spacing:1.5px;color:#e8cf9e;margin-top:6px}
+#prompt{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);padding:7px 16px;font-family:Fredoka;font-size:14px;color:#fff;display:none;white-space:nowrap}
+#prompt b{color:#ffd98f}
+#toast{position:absolute;left:50%;top:52px;transform:translateX(-50%);padding:7px 16px;font-size:12.5px;font-weight:700;color:#f0e2c4;transition:opacity 1s;white-space:nowrap}
+#toast b{color:#ffd98f;font-family:Fredoka}
+#dialog{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);max-width:420px;padding:9px 15px;font-size:13px;line-height:1.4;display:none;text-align:center}
+#banner{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);text-align:center;color:#fff;display:none;pointer-events:none;text-shadow:0 3px 16px rgba(20,16,50,.9)}
+#banner .big{font-family:Fredoka;font-size:38px;letter-spacing:2px}
+#banner .small{font-size:14px;color:#ffe9bd;font-weight:700;margin-top:4px}
+#pause{position:absolute;inset:0;background:rgba(16,20,44,.72);display:none;align-items:center;justify-content:center;z-index:5}
+#pause .card{padding:22px 30px;text-align:center;max-width:380px}
+#pause h2{font-family:Fredoka;font-size:24px;color:#fff;letter-spacing:2px;margin-bottom:10px}
+#pause p{font-size:13px;line-height:1.7;color:#e9dcbf}
+#pause b{color:#ffd98f;font-family:Fredoka}
 </style>
 </head>
 <body>
 <div id="scene"></div>
-<div id="minimapWrap" class="panel"><canvas id="minimap" width="208" height="208"></canvas><div class="cap">VALLEY MAP</div></div>
+<div id="minimapWrap" class="panel"><canvas id="minimap" width="160" height="160"></canvas><div class="cap">VALLEY MAP</div></div>
 <div id="compass" class="panel">W&nbsp;&nbsp;NW&nbsp;&nbsp;<b>N</b>&nbsp;&nbsp;NE&nbsp;&nbsp;E</div>
 <div id="task" class="panel">
-  <div class="kicker">◆ SEASON TASK 1 OF 4</div>
-  <h1>Return Autumn to the Orchard</h1>
-  <p>The orchard tower holds Winter by mistake. Carry Autumn home and the river road opens.</p>
-  <span class="dist">➤ Follow the light route · 142 m</span>
+  <div class="kicker" id="taskKicker">◆ SEASON TASK 1 OF 4</div>
+  <h1 id="taskTitle">Return Autumn to the Orchard</h1>
+  <p id="taskBody">The orchard tower holds Winter by mistake. Carry Autumn home.</p>
+  <span class="dist" id="taskDist">➤ Follow the light route</span>
 </div>
-<div id="title"><div class="name">WHERE SEASONS WAIT</div><div class="sub">4 seasons swapped · 4 biomes · 1 valley</div></div>
-<div id="controls" class="panel"><b>WASD</b> move &nbsp;·&nbsp; <b>Mouse</b> camera &nbsp;·&nbsp; <b>Shift</b> run &nbsp;·&nbsp; <b>E</b> ride the stag</div>
-<div id="mock">MOCKUP — VISUAL GATE</div>
+<div id="toast" class="panel"><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>E</b> ride stag · <b>F</b> return season · <b>Mouse</b> camera</div>
+<div id="title"><div class="name">WHERE SEASONS WAIT</div><div class="sub">Swap seasons across 4 biomes to open routes</div></div>
 <div id="seasons" class="panel"><div class="row">
-  <div class="season lit" style="background:#7ec850"></div>
-  <div class="season" style="background:#f2b13c"></div>
-  <div class="season lit" style="background:#e06a2c"></div>
-  <div class="season" style="background:#bcd9ea"></div>
-</div><div class="cap">SEASONS CARRIED</div></div>
+  <div class="season" id="gem-spring" style="background:#7ec850"></div>
+  <div class="season" id="gem-summer" style="background:#f2b13c"></div>
+  <div class="season" id="gem-autumn" style="background:#e06a2c"></div>
+  <div class="season" id="gem-winter" style="background:#bcd9ea"></div>
+</div><div class="cap">SEASONS HOME <span id="gemCount">0/4</span></div></div>
+<div id="prompt" class="panel"></div>
+<div id="dialog" class="panel"></div>
+<div id="banner"><div class="big" id="bannerBig"></div><div class="small" id="bannerSmall"></div></div>
+<div id="pause"><div class="card panel">
+  <h2>PAUSED</h2>
+  <p><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump<br>
+  <b>E</b> ride / leave the stag · <b>F</b> return a season / talk<br>
+  <b>Mouse drag</b> camera · <b>M</b> mute · <b>Esc</b> resume</p>
+  <p style="margin-top:8px">Four seasons were swapped. Carry each one home —<br>every return opens a new route.</p>
+</div></div>
 <script src="vendor/three.min.js"></script>
 <script src="js/valley.js"></script>
 <script src="js/hero.js"></script>

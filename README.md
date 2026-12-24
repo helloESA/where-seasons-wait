@@ -22,9 +22,12 @@ a great stag to ride.
 - **Light-route navigation**, valley minimap, compass and task card
 - Third-person Three.js 3D, vendored locally, no build step, no network
 
-> Status: visual mockup gate. The scene, heroine, stag, HUD and basic
-> movement (WASD + mouse camera, Shift run, E ride) are playable; the full
-> season-swap task chain is built after the visual gate is approved.
+> Status: playable build. The full season-swap chain works end to end:
+> carry Autumn → Winter → Spring → Summer home to their exchange towers;
+> each return melts the wrong season off its biome and opens a route
+> (leaf bridge, frozen lake road, vine bridge, sun-stone ford).
+> Controls: WASD move, Shift run, Space jump, E ride the stag,
+> F return a season / talk, mouse-drag camera, M mute, Esc pause.
 
 ## Play it
 
