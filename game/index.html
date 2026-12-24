@@ -63,11 +63,29 @@ canvas.webgl{display:block}
 #ending .logo{font-family:Fredoka;font-size:34px;letter-spacing:2px;color:#fff}
 #ending .story{font-size:14px;line-height:1.55;color:#f6ecd8;margin-top:10px}
 #ending .tag{font-size:13px;color:#ffd98f;font-style:italic;margin-top:12px}
+#region{position:absolute;left:10px;top:122px;padding:4px 10px;font-family:Fredoka;font-size:10.5px;letter-spacing:1.6px;color:#ffe9bd}
+#menu{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(16,20,44,.78)}
+#menu .card{width:640px;max-width:94vw;max-height:92vh;padding:16px 20px 14px;display:flex;flex-direction:column}
+#menu h2{font-family:Fredoka;color:#fff;letter-spacing:2px;font-size:20px;text-align:center}
+#menuTabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+#menuTabs button{font-family:Fredoka;font-size:12px;letter-spacing:1px;color:#e8cf9e;background:rgba(240,179,94,.12);border:1.5px solid rgba(216,164,90,.7);border-radius:999px;padding:5px 13px;cursor:pointer}
+#menuTabs button.on{background:linear-gradient(180deg,#ffd98f,#f0b35e);color:#2c2440}
+#menuBody{overflow-y:auto;font-size:13px;line-height:1.5;color:#f6ecd8;padding:2px 6px;min-height:230px}
+#menuBody h3{font-family:Fredoka;color:#ffd98f;font-size:14px;letter-spacing:1.2px;margin:10px 0 4px}
+#menuBody .row{display:flex;justify-content:space-between;gap:14px;padding:5px 8px;border-radius:8px;background:rgba(255,244,220,.06);margin:4px 0}
+#menuBody .locked{opacity:.55}
+#menuBody .done{color:#9fe870}
+#menuBody label{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:9px 0}
+#menuBody input[type=range]{width:220px;accent-color:#f0b35e}
+#menuBody select{background:#2c3464;color:#f6ecd8;border:1.5px solid rgba(216,164,90,.7);border-radius:8px;padding:4px 8px;font-family:Nunito}
+#menuBody .btn{display:inline-block;font-family:Fredoka;font-size:13px;color:#2c2440;background:linear-gradient(180deg,#ffd98f,#f0b35e);border-radius:999px;padding:7px 20px;cursor:pointer;border:2px solid #fff2d8;margin:6px 6px 0 0}
+#menu .hint{font-size:11.5px;color:#e9dcbf;margin-top:9px;text-align:center}
+body.photo #minimapWrap,body.photo #compass,body.photo #task,body.photo #toast,body.photo #memories,body.photo #seasons,body.photo #region,body.photo #prompt{display:none!important}
 </style>
 </head>
 <body>
 <div id="scene"></div>
-<div id="minimapWrap" class="panel"><canvas id="minimap" width="160" height="160"></canvas><div class="cap">VALLEY MAP</div></div>
+<div id="minimapWrap" class="panel"><canvas id="minimap" width="160" height="160"></canvas><div class="cap">ISLE MAP</div></div>
 <div id="compass" class="panel">W&nbsp;&nbsp;NW&nbsp;&nbsp;<b>N</b>&nbsp;&nbsp;NE&nbsp;&nbsp;E</div>
 <div id="task" class="panel">
   <div class="kicker" id="taskKicker">◆ SEASON TASK 1 OF 4</div>
@@ -77,6 +95,7 @@ canvas.webgl{display:block}
 </div>
 <div id="toast" class="panel"><b>WASD</b> move · <b>Shift</b> run · <b>E</b> ride Rowan · <b>F</b> talk / take / return · <b>Wheel</b> zoom · <b>M</b> map · <b>Mouse</b> camera</div>
 <div id="memories" class="panel">✦ MEMORIES <span id="memCount">0/10</span></div>
+<div id="region" class="panel">⌂ HEARTHVALE</div>
 <div id="opening"><div class="card panel">
   <div class="logo">WHERE<br>SEASONS WAIT</div>
   <div class="tag">Swap seasons across 4 biomes to open routes</div>
@@ -88,9 +107,12 @@ canvas.webgl{display:block}
   she must bring the seasons home.<br>
   <b>Every season has a place. Every home remembers.</b></div>
   <div class="start" id="startBtn">▶ Begin the journey</div>
-  <div class="keys"><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>E</b> ride Rowan · <b>F</b> talk / take / return a season<br><b>Mouse drag</b> camera · <b>Wheel</b> zoom · <b>M / Tab</b> valley map · <b>N</b> mute · <b>Esc</b> pause</div>
+  <div class="keys"><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>E</b> ride Rowan · <b>F</b> talk / take / return a season<br><b>Mouse drag</b> camera · <b>Wheel</b> zoom · <b>M / Tab</b> isle map · <b>Q</b> journal menu · <b>C</b> call Rowan · <b>H</b> photo · <b>N</b> mute</div>
 </div></div>
-<div id="fullmap"><div class="card panel"><h2>HEARTHVALE VALLEY</h2><canvas id="fullmapCanvas" width="620" height="430"></canvas><div class="hint"><b>M / Tab / Esc</b> close · ★ main task · ● tower · ◆ quest · ✦ memory · ▲ you</div></div></div>
+<div id="fullmap"><div class="card panel"><h2>THE SEASON ISLES</h2><canvas id="fullmapCanvas" width="620" height="398"></canvas><div class="hint"><b>M / Tab / Esc</b> close · grey isles are still lost · ★ main task · ● tower · ⚓ dock · ◆ quest · ✦ memory · ▲ you</div></div></div>
+<div id="menu"><div class="card panel"><h2>KEEPER'S JOURNAL</h2>
+<div id="menuTabs"></div><div id="menuBody"></div>
+<div class="hint"><b>Q / Esc</b> close · progress saves automatically</div></div></div>
 <div id="ending"><div class="card panel">
   <div class="logo">WHERE SEASONS WAIT</div>
   <div class="story" id="endingText">The seasons have found their homes.<br>The valley remembers its rhythm.<br>And the Keeper has finally found hers.</div>
@@ -110,9 +132,9 @@ canvas.webgl{display:block}
   <h2>PAUSED</h2>
   <p><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump<br>
   <b>E</b> ride / leave Rowan · <b>F</b> talk / take / return a season<br>
-  <b>Mouse drag</b> camera · <b>Wheel / + −</b> zoom · <b>M / Tab</b> map<br>
-  <b>N</b> mute · <b>Esc</b> resume</p>
-  <p style="margin-top:8px">Four seasons were swapped. Carry each one home —<br>every return opens a new route.</p>
+  <b>Mouse drag</b> camera · <b>Wheel / + −</b> zoom · <b>M / Tab</b> map · <b>Q</b> journal<br>
+  <b>E</b> boat at a dock · <b>C</b> call Rowan · <b>H</b> photo mode · <b>N</b> mute · <b>Esc</b> resume</p>
+  <p style="margin-top:8px">Four season isles were swapped. Sail, ride, and carry<br>each season home — every return opens a new route.</p>
 </div></div>
 <script src="vendor/three.min.js"></script>
 <script src="js/valley.js"></script>

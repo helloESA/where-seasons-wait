@@ -1,7 +1,7 @@
 # WHERE SEASONS WAIT — Dossier Juri (Versi Revisi, Build Bisa Dimainkan)
 
-Tanggal: 24 Desember 2026 (revisi besar sore)
-Status: build revisi besar selesai, menunggu cek rasa main ulang + ACC pembuat sebelum packaging/submit
+Tanggal: 24 Desember 2026 (revisi pulau sore)
+Status: revisi pulau selesai, menunggu cek rasa main Esa + ACC sebelum packaging/submit
 
 ## Tautan
 - Demo main: https://helloesa.github.io/where-seasons-wait/game/
@@ -26,7 +26,7 @@ Lapangan saat mockup: 2.164 submission; sampel 200 judul terbaru "ember" 49,
 Penjaga Musim terakhir pulang ke lembah tempat empat musim tertukar tempat,
 mengantar tiap musim kembali ke bioma yang benar, dan tiap penukaran membuka
 rute baru. Eksplorasi + task, tanpa combat. Three.js 3D lokal offline,
-kamera third-person. Klaim jujur: 4 seasons swapped · 4 biomes · 1 valley.
+kamera third-person. Klaim jujur: 4 season isles swapped · 1 home isle · sail, ride, carry each season home.
 Durasi TIDAK diklaim (target desain 15–25 menit belum terbukti dimainkan penuh).
 
 Karakter: perempuan dewasa heroik, mantel panjang indigo panel empat musim,
@@ -103,3 +103,40 @@ rumah. Nol request eksternal, statis offline, Three.js vendored lokal.
   nol error, nol request eksternal.
 - Durasi: rantai utama kini lebih panjang dari build pagi (±3–6 menit);
   angka resmi tidak diklaim sebelum dimainkan penuh manusia.
+
+
+## Revisi pulau (24 Des 2026 sore, atas cek rasa main Esa)
+- **Empat pulau musim beda daratan** bentuk tidak beraturan (gugur, dingin,
+  semi, panas) terpisah laut, plus Hearthvale pulau pusat. Terrain, bukit,
+  cuaca (salju/daun/kelopak/serbuk emas), NPC ber-lore menyebar per pulau.
+- **Perahu kendaraan kedua**: naik/turun di dermaga (E), WASD berlayar,
+  daratan memblokir perahu; Rowan menyeberang sendiri dan menunggu di
+  seberang (keputusan Esa), siul C memanggilnya. Jembatan daun/sulur,
+  jalan es, arungan batu matahari terbuka per musim pulang. Lonceng
+  dermaga pulau terbuka = perjalanan cepat ke Hearthvale.
+- **Peta berkabut**: pulau belum terbuka abu-abu berarsir, sesudah musimnya
+  pulang berwarna; peta layar penuh M/Tab kapan saja dengan lokasi terkini
+  + arah hadap + penanda menara/dermaga/quest/Memories; minimap pulau.
+- **Menu jurnal Q**: Peta, Quest (belum terbuka ??), Memories (??), Lore
+  bertahap, Kontrol, Pengaturan (volume musik/suara, sensitivitas kamera,
+  kualitas), Simpan/Lanjut/Mulai baru, mode foto H sembunyi HUD.
+  Simpan otomatis localStorage, lanjut dari opening.
+- **HUD tepi layar**: kompas, kartu quest+objektif, minimap, label wilayah,
+  penanda interaksi kontekstual, ikon musim/Memories; tengah bersih.
+- **Pose duduk Rowan diperbaiki** (pinggul pelana, paha menekuk, betis sisi
+  badan, mantel terbelah) dibuktikan screenshot samping seated-proof.png.
+  Tanah flicker dibereskan (bidang kuadran tumpang tindih dibuang, pulau
+  mesh sendiri, patch polygon-offset berlapis ketinggian).
+- **Musik per wilayah** menggantikan desis derau: semi kalimba+seruling,
+  panas senar+perkusi kayu, gugur kalimba jarang, dingin lonceng sunyi,
+  sintesis lokal offline meniru sampel yang disetujui Esa.
+- Screenshot juri baru: 01 cover promosi (Eira+Rowan+pulau seberang),
+  02 peta setengah berwarna setengah abu-abu, 03 duduk Rowan di pantai
+  gugur, 04 dialog Fenna + HUD quest di Goldroot.
+- Uji headless end-to-end 40 probe true (pulau, laut memblokir jalan,
+  perahu berlayar+daratan memblokir+Rowan menunggu seberang, kabut
+  abu-abu→warna, menu ??, musik per wilayah, duduk, 4 babak, rute,
+  ending, simpan/muat), nol URL eksternal di source game.
+- Celah jujur: rasa berlayar/duduk/musik di perangkat Esa belum teruji
+  (gerbang manusia berikutnya), durasi tidak diklaim, mock-judge top-10
+  BELUM TERBUKTI (blind), belum packaging/submit.

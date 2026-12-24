@@ -42,3 +42,43 @@ Status sama: DITAMPUNG, belum revisi atas kata Esa.
 - Naskah cerita bagi tugas dengan AURA; Luna yang eksekusi.
 
 - Peta bisa dibuka-tutup layar penuh (bukan cuma minimap sepetak).
+
+## Cek rasa main revisi besar 15:40 WIB
+Screenshot Esa membuktikan Eira masih berdiri tegak di punggung Rowan,
+klaim duduk di laporan revisi salah. Esa: tampung dulu, jangan diperbaiki
+dulu. Perbaikan pose yang sempat dimulai langsung dihentikan.
+
+- Suara background berdesis.
+- Grafis tanah flicker.
+Esa akan membuat walkthrough buat penilaian; tampung dulu.
+
+- Suara background pakai kombinasi alat musik, bukan derau prosedural.
+
+- Peta masih sempit (Esa 15:46) — perlu diperlebar, dan screenshot juri
+  harus memperlihatkan peta yang terbaca.
+
+- Peta dibuat beda daratan: tiap musim daratan sendiri, terpisah
+  sungai/danau/jurang, tersambung jembatan/rute yang terbuka per swap,
+  biar terasa petualangannya (Esa 15:47).
+
+- Peta: daratan belum terbuka abu-abu, sesudah terbuka baru berwarna.
+- Terrain dan NPC menyebar per daratan, NPC punya lore.
+- Quest + objektif tampil di HUD; daftar quest ada di menu.
+- Quest belum terbuka tampil ??, jangan diperlihatkan isinya.
+
+- Pose duduk naik rusa wajib diperbaiki.
+- Kendaraan lain: perahu buat menyeberang antar-pulau.
+- Bentuk pulau dibuat menarik, bukan petak.
+
+- Rowan menyeberang sendiri dan menunggu di seberang, tidak naik perahu.
+
+- Usulan Luna diterima versi sederhana: cuaca per pulau, kompas HUD,
+  lonceng perjalanan cepat, patung landmark besar, simpan otomatis,
+  mode foto sembunyi HUD.
+- Background musik tiap wilayah berbeda.
+
+- Menu diperkaya: peta, quest, memories, lore, kontrol, pengaturan,
+  simpan/lanjut, mode foto.
+
+- Peta bisa diakses kapan saja, menampilkan lokasi terkini pemain.
+- HUD diperkaya tapi tidak menghalangi tampilan utama.

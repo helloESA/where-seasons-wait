@@ -84,6 +84,22 @@
       bell.position.set(-0.54 + i * 0.36, 4.98, 0); staff.add(bell); parts.bells.push(bell);
     }
     staff.position.set(1.08, 0.1, 0.15); staff.rotation.z = -0.05; g.add(staff); parts.staff = staff;
+    // Seated riding legs: visible thighs + shins, shown only in the saddle.
+    parts.seated = new THREE.Group();
+    for (const side of [-1, 1]) {
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.31, 1.55, 8), M(INDIGO_D));
+      thigh.position.set(side * 0.8, 2.28, -0.72); thigh.rotation.x = 1.18; thigh.rotation.z = side * 0.34;
+      thigh.castShadow = true; parts.seated.add(thigh);
+      const shin = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.25, 1.5, 8), M(0x3a2c28));
+      shin.position.set(side * 1.28, 1.42, -1.18); shin.rotation.z = side * 0.13;
+      shin.castShadow = true; parts.seated.add(shin);
+      const bootToe = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.85), M(0x2c201c));
+      bootToe.position.set(side * 1.34, 0.72, -1.42); parts.seated.add(bootToe);
+      const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.65, 1.15), M(INDIGO));
+      skirt.position.set(side * 1.02, 2.05, 0.28); skirt.rotation.z = side * 0.22; skirt.rotation.x = 0.18;
+      parts.seated.add(skirt);
+    }
+    parts.seated.visible = false; g.add(parts.seated);
     // Boots below the coat hem.
     parts.legs = [];
     for (const side of [-1, 1]) {

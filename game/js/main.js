@@ -22,8 +22,8 @@
   sunDisc.position.set(-72, 58, -190); scene.add(sunDisc);
 
   const valley = buildValley(scene);
-  const hero = buildHeroine(); hero.position.set(-7, 0, 28); hero.scale.setScalar(1.02); scene.add(hero);
-  const stag = buildStag(); stag.position.set(3.5, 0, 24); stag.rotation.y = 2.4; stag.scale.setScalar(1.05); scene.add(stag);
+  const hero = buildHeroine(); hero.position.set(-8, 0, 12); hero.scale.setScalar(1.02); scene.add(hero);
+  const stag = buildStag(); stag.position.set(-1, 0, 8); stag.rotation.y = 2.4; stag.scale.setScalar(1.05); scene.add(stag);
   const hp = hero.userData.parts, sp = stag.userData.parts;
 
   const NAME = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
@@ -34,47 +34,47 @@
     { season: 'summer', title: 'Return Summer to the Wheatfields', body: 'Autumn leaves bury the wheat. Carry Summer home; the sun-stones will rise.', route: 'ford', routeName: 'Sun-stones risen — river ford open' },
   ];
   const CHAPTERS = [
-    { item: 'Old Orchard Bell', itemPos: [26, -46], towerName: 'Goldroot',
+    { item: 'Old Orchard Bell', itemPos: [38, -50], towerName: 'Goldroot',
       towerLine: 'Winter has taken the orchard. But these trees still remember their autumn leaves.',
       doneLine: 'The leaves are falling again… I thought I had forgotten this sound. Perhaps the valley has not forgotten me.',
       fragment: 'The first bell rang. Somewhere beneath the ice, another one answered.' },
-    { item: 'Frostbell Chime', itemPos: [-10, -44], towerName: 'Frostbell',
+    { item: 'Frostbell Chime', itemPos: [-38, -52], towerName: 'Frostbell',
       towerLine: 'Winter is wandering without rest. Find the frozen bell. The ice must remember its own song.',
       doneLine: 'I remember now. I was afraid to return with an empty promise. But silence was never what this valley needed.',
       fragment: 'A promise cannot heal a home if no one returns to keep it.' },
-    { item: 'First Bloom Seed', itemPos: [-58, 10], towerName: 'Bloomwatch',
+    { item: 'First Bloom Seed', itemPos: [-78, 24], towerName: 'Bloomwatch',
       towerLine: 'The flowers are waiting, but the roots have lost their way. Bring Spring home, and give the valley a new beginning.',
       doneLine: 'New flowers… after all these years. Perhaps returning home means choosing what I can become.',
       fragment: 'The valley was not asking for its past. It was asking for a future.' },
-    { item: 'Sunseed', itemPos: [48, 26], towerName: 'Sunspire',
+    { item: 'Sunseed', itemPos: [50, 44], towerName: 'Sunspire',
       towerLine: 'One season remains far from home. The valley has waited long enough. Bring Summer back.',
       doneLine: 'Four seasons. Four homes. A home is not something we keep frozen. It is something we care for, as it changes.',
       fragment: 'Return to Hearthvale. The old tree is waiting.' },
   ];
   const QUESTS = {
-    quest_spring_bells: { npc: 'Mira', item: 'Blossom Bell', need: 3, spots: [[-30, 30], [-48, 14], [-22, 38]],
+    quest_spring_bells: { npc: 'Mira', item: 'Blossom Bell', need: 3, spots: [[-44, 34], [-62, 56], [-84, 42]],
       open: 'Spring came home, but the bees forgot the way. Please bring me three blossom bells.',
       done: 'Listen. The hum is back. Home sounds like this.', reward: 'Bee trails mark the nearest memory on your map.' },
-    quest_summer_mill: { npc: 'Tomas', item: 'Golden Sheaf', need: 4, spots: [[58, 30], [82, 8], [44, 38], [88, 30]],
+    quest_summer_mill: { npc: 'Tomas', item: 'Golden Sheaf', need: 4, spots: [[58, 24], [96, 28], [48, 52], [84, 52]],
       open: 'Summer is back, yet my mill still sleeps. I need four golden sheaves to wake the wheel.',
       done: 'There it turns. Bread, shade, and a road home.', reward: 'The windmill turns again over the wheatfields.' },
-    quest_autumn_table: { npc: 'Fenna', item: 'Ripe Apple', need: 5, spots: [[28, -34], [44, -52], [20, -58], [52, -38], [36, -64]],
+    quest_autumn_table: { npc: 'Fenna', item: 'Ripe Apple', need: 5, spots: [[42, -42], [62, -78], [34, -66], [92, -56], [72, -40]],
       open: 'Autumn returned, but the orchard drops its fruit for no one. Gather five ripe apples for the village table.',
       done: 'Sweet and sharp. Just like coming home.', reward: 'The orchard ladder viewpoint is open.' },
-    quest_winter_lights: { npc: 'Sanna', item: 'Frost Lantern', need: 3, spots: [[-34, -30], [-20, -40], [-30, -22]],
+    quest_winter_lights: { npc: 'Sanna', item: 'Frost Lantern', need: 3, spots: [[-66, -44], [-50, -56], [-58, -38]],
       open: 'The lake froze, but our path lights went dark. Please bring back three frost lanterns.',
       done: 'Now the ice shows the way home, even at dusk.', reward: 'Frost lanterns now mark the safe ice road.' },
   };
   const MEMORIES = [
-    ['Old Ribbon', -10, 16, 'Someone once tied this here, hoping to find their way back.'],
-    ['Pressed Meadow Flower', -34, 8, 'Someone kept spring in a book, waiting to return.'],
-    ['Sun-Bleached Kite', 70, 24, 'It flew far, but the string always pointed home.'],
-    ['Miller’s Wooden Spoon', 64, 10, 'Every home has a spoon that knows the soup.'],
-    ['Amber Leaf Charm', 42, -48, 'A leaf that refused to fall until autumn came home.'],
-    ['Cider Cup', 24, -30, 'Still warm, as if someone just set it down.'],
-    ['Frozen Flower', -14, -30, 'Some memories remain, even beneath the coldest ice.'],
-    ['Frost Glass Marble', -24, -34, 'Winter kept this small blue world safe under the ice.'],
-    ['Blue Feather', -62, -2, 'The wind remembers every road we have taken.'],
+    ['Old Ribbon', -12, 16, 'Someone once tied this here, hoping to find their way back.'],
+    ['Pressed Meadow Flower', -48, 30, 'Someone kept spring in a book, waiting to return.'],
+    ['Sun-Bleached Kite', 92, 40, 'It flew far, but the string always pointed home.'],
+    ['Miller’s Wooden Spoon', 82, 10, 'Every home has a spoon that knows the soup.'],
+    ['Amber Leaf Charm', 58, -50, 'A leaf that refused to fall until autumn came home.'],
+    ['Cider Cup', 36, -40, 'Still warm, as if someone just set it down.'],
+    ['Frozen Flower', -44, -44, 'Some memories remain, even beneath the coldest ice.'],
+    ['Frost Glass Marble', -58, -48, 'Winter kept this small blue world safe under the ice.'],
+    ['Blue Feather', -86, 48, 'The wind remembers every road we have taken.'],
     ['Keeper’s Pendant', -16, 6, 'You were never meant to carry the valley alone.'],
   ];
   const state = {
@@ -82,42 +82,83 @@
     exchanging: null, won: false, vy: 0, grounded: true, moved: false, dialogStep: {},
     started: false, phase: 'item', seasonsDone: false, memories: new Set(),
     quests: {}, dialogQueue: [], mapOpen: false, zoom: 17, endingSeen: false,
+    boating: false, menuOpen: false, menuTab: 'quests', photo: false,
+    settings: { music: 0.8, sfx: 0.8, sens: 1, quality: 'high' },
   };
   for (const q in QUESTS) state.quests[q] = { stage: 'new', have: 0 };
   const unlocked = { leafBridge: false, icePath: false, plantBridge: false, ford: false };
 
-  // ---- audio: wind bells + soft pad, all procedural, M mutes
-  let AC = null, master = null;
+  // ---- audio: regional instrument music, synthesized locally (no noise hiss)
+  let AC = null, master = null, musicBus = null, sfxBus = null, musicTimer = null, beat = 0;
+  const SCALE = [293.66, 329.63, 369.99, 440, 493.88, 587.33, 659.25, 739.99];
+  const MELODY = [5, 2, 3, 4, 3, 2, 1, 2, 0, 2, 3, 5, 4, 3, 2, 1, 5, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1, 2, 0, 1, 2, 0];
+  function regionOf(x, z) {
+    const isl = valley.islandAt(x, z, 6);
+    return isl ? isl.id : 'sea';
+  }
   function audio() {
     if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
     try {
       AC = new (window.AudioContext || window.webkitAudioContext)();
-      master = AC.createGain(); master.gain.value = state.muted ? 0 : 0.5; master.connect(AC.destination);
-      [196, 294, 392].forEach(f => {
-        const o = AC.createOscillator(), g = AC.createGain();
-        o.type = 'sine'; o.frequency.value = f; g.gain.value = 0.013;
-        o.connect(g); g.connect(master); o.start();
-      });
-      const noiseBuf = AC.createBuffer(1, AC.sampleRate * 2, AC.sampleRate);
-      const nd = noiseBuf.getChannelData(0);
-      for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-      function noiseLoop(freq, gain, type) {
-        const src = AC.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
-        const f = AC.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = 0.6;
-        const g = AC.createGain(); g.gain.value = gain;
-        src.connect(f); f.connect(g); g.connect(master); src.start();
-        return { f, g };
-      }
-      window.__amb = { wind: noiseLoop(420, 0.028), water: noiseLoop(900, 0.0, 'highpass'), leaves: noiseLoop(2600, 0.0, 'highpass') };
-      setInterval(() => { // sparse birds / bees by biome
-        if (!AC || state.muted || !state.started) return;
-        const bx = hero.position.x, bz = hero.position.z;
-        if (bz < -18 && bx < 0) return; // quiet snowfields
-        const base = bx < 0 && bz > 0 ? 1560 : 2100;
-        bell(base + Math.random() * 500, 0, 0.012);
-        if (Math.random() < 0.6) bell(base * 1.19, 0.16, 0.01);
-      }, 3400);
+      master = AC.createGain(); master.gain.value = state.muted ? 0 : 0.55; master.connect(AC.destination);
+      musicBus = AC.createGain(); musicBus.gain.value = state.settings.music; musicBus.connect(master);
+      sfxBus = AC.createGain(); sfxBus.gain.value = state.settings.sfx; sfxBus.connect(master);
+      musicTimer = setInterval(musicStep, 500);
     } catch (e) { /* silent */ }
+  }
+  function tone(freq, dur, vol, type, bus, delay) {
+    if (!AC || state.muted) return;
+    const t0 = AC.currentTime + (delay || 0);
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(bus || sfxBus); o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  function kalimba(freq, vol) { // plucked tine: fundamental + bright partials, fast decay
+    tone(freq, 1.6, vol, 'sine', musicBus);
+    tone(freq * 2.01, 0.7, vol * 0.35, 'sine', musicBus);
+    tone(freq * 3.98, 0.3, vol * 0.12, 'sine', musicBus);
+  }
+  function flute(freq, vol) {
+    if (!AC || state.muted) return;
+    const t0 = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(), lfo = AC.createOscillator(), lg = AC.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    lfo.frequency.value = 5; lg.gain.value = freq * 0.004; lfo.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.35);
+    g.gain.setValueAtTime(vol, t0 + 1.6);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
+    o.connect(g); g.connect(musicBus); o.start(t0); lfo.start(t0); o.stop(t0 + 2.5); lfo.stop(t0 + 2.5);
+  }
+  function strings(freqs, vol) { freqs.forEach(f => { tone(f, 4.4, vol, 'triangle', musicBus); tone(f * 2, 4.4, vol * 0.25, 'sine', musicBus); }); }
+  function wood(freq, vol) { tone(freq, 0.18, vol, 'sine', musicBus); }
+  function musicStep() {
+    if (!AC || state.muted || !state.started || state.paused) return;
+    const region = regionOf(hero.position.x, hero.position.z);
+    const note = SCALE[MELODY[beat % MELODY.length]];
+    if (region === 'spring' || region === 'hearth') {          // bright kalimba + answering flute
+      kalimba(note, 0.16);
+      if (beat % 8 === 4) flute(note * 2, 0.045);
+      if (beat % 8 === 0) strings([146.83, 220, 293.66], 0.035);
+    } else if (region === 'summer') {                            // warm strings + wooden pulse
+      if (beat % 2 === 0) kalimba(note / 2, 0.1);
+      if (beat % 4 === 0) wood(beat % 8 === 0 ? 760 : 620, 0.07);
+      if (beat % 8 === 0) strings([110, 220, 277.18], 0.05);
+      if (beat % 16 === 8) flute(880, 0.035);
+    } else if (region === 'autumn') {                            // sparse, wistful kalimba
+      if (beat % 2 === 0) kalimba(note, 0.13);
+      if (beat % 8 === 0) strings([123.47, 185, 246.94], 0.04);
+      if (beat % 16 === 12) bell(1174.7, 0, 0.035);
+    } else if (region === 'winter') {                            // near-silence, lone bells
+      if (beat % 8 === 0) bell([1318.5, 1174.7, 1568, 1046.5][(beat / 8) % 4 | 0], 0, 0.05);
+      if (beat % 16 === 0) strings([98, 196, 246.94], 0.025);
+    } else {                                                     // open sea: soft kalimba, slow
+      if (beat % 2 === 0) kalimba(note, 0.09);
+      if (beat % 8 === 0) strings([146.83, 220], 0.03);
+    }
+    beat++;
   }
   function thud(vol, freq) {
     if (!AC || state.muted) return;
@@ -126,7 +167,7 @@
     o.frequency.exponentialRampToValueAtTime(45, t0 + 0.12);
     g.gain.setValueAtTime(vol || 0.05, t0);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
-    o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 0.16);
+    o.connect(g); g.connect(sfxBus); o.start(t0); o.stop(t0 + 0.16);
   }
   function bell(freq, delay, vol) {
     if (!AC || state.muted) return;
@@ -136,7 +177,7 @@
       o.type = 'sine'; o.frequency.value = freq * m;
       g.gain.setValueAtTime((vol || 0.12) / (i + 1), t0);
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.4);
-      o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + 2.5);
+      o.connect(g); g.connect(sfxBus); o.start(t0); o.stop(t0 + 2.5);
     });
   }
 
@@ -220,6 +261,20 @@
   const burst = new THREE.Points(burstGeo, new THREE.PointsMaterial({ color: 0xffe9bd, size: 0.55, transparent: true, opacity: 0 }));
   scene.add(burst);
 
+  // ---- per-isle weather: snow / leaves / petals / golden dust
+  const weatherGeo = new THREE.BufferGeometry();
+  const weatherPos = new Float32Array(420 * 3);
+  for (let i = 0; i < 420; i++) {
+    weatherPos[i * 3] = (Math.random() - 0.5) * 90;
+    weatherPos[i * 3 + 1] = Math.random() * 26;
+    weatherPos[i * 3 + 2] = (Math.random() - 0.5) * 90;
+  }
+  weatherGeo.setAttribute('position', new THREE.BufferAttribute(weatherPos, 3));
+  const weather = new THREE.Points(weatherGeo,
+    new THREE.PointsMaterial({ color: 0xffffff, size: 0.5, transparent: true, opacity: 0.85 }));
+  scene.add(weather);
+  const WEATHER = { winter: [0xffffff, 0.34, 3.2], autumn: [0xe06a2c, 0.36, 2.2], spring: [0xf2a7c3, 0.32, 1.6], summer: [0xf2cf6e, 0.28, 1.1], hearth: [0xfff0d0, 0.24, 0.8], sea: [0xd8f2ff, 0.26, 1.4] };
+
   function startExchange(season) {
     const tw = valley.towers[season];
     state.exchanging = { season, t: 0, tw };
@@ -261,7 +316,7 @@
       setCarried(heldBefore);
       banner(NAME[season].toUpperCase() + ' IS HOME', task.routeName + ' · now carrying ' + NAME[heldBefore]);
     }
-    showDialog('Eira', [ch.doneLine, ch.fragment]);
+    showDialog('Eira', [ch.doneLine, ch.fragment]); saveGame();
   }
   function updateExchange(dt) {
     const ex = state.exchanging; if (!ex) return;
@@ -288,13 +343,22 @@
     if (k >= 1) { routeObj.scale.set(1, 1, 1); valley.overlays[ex.season].scale.setScalar(1); finishExchange(); }
   }
 
-  // ---- collision: circles, river (unless crossing), lake (unless frozen), bounds
-  const crossings = [
-    { z0: -8.6, z1: -3.4, open: () => true },
-    { z0: -44.5, z1: -39.5, open: () => unlocked.leafBridge },
-    { z0: 31.5, z1: 36.5, open: () => unlocked.plantBridge },
-    { z0: 11.3, z1: 16.7, open: () => unlocked.ford },
-  ];
+  // ---- collision: island land, open water, opened bridge routes, objects
+  function onBridge(x, z) {
+    if (unlocked.leafBridge && Math.abs(z + 60) < 3.2 && x > -20 && x < 16) return true;
+    if (unlocked.plantBridge && Math.abs(z - 36) < 3.2 && x > -18 && x < 18) return true;
+    if (unlocked.ford) { // sun-stone ford, diagonal channel crossing
+      const ax = 5, az = 18, bx = 27, bz = 10;
+      const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / 548));
+      if (Math.hypot(x - (ax + (bx - ax) * t), z - (az + (bz - az) * t)) < 3.4) return true;
+    }
+    for (const d of valley.docks) { // piers are walkable
+      const t = Math.max(0, Math.min(1, ((x - d.x) * (d.boatX - d.x) + (z - d.z) * (d.boatZ - d.z)) /
+        ((d.boatX - d.x) ** 2 + (d.boatZ - d.z) ** 2)));
+      if (Math.hypot(x - (d.x + (d.boatX - d.x) * t), z - (d.z + (d.boatZ - d.z) * t)) < 2.4) return true;
+    }
+    return false;
+  }
   function collide(p, radius) {
     for (const c of valley.colliders) {
       const dx = p.x - c.x, dz = p.z - c.z, rr = c.r + radius, d2 = dx * dx + dz * dz;
@@ -302,21 +366,39 @@
         const d = Math.sqrt(d2); p.x = c.x + dx / d * rr; p.z = c.z + dz / d * rr;
       }
     }
-    const rx = valley.riverX(p.z);
-    if (Math.abs(p.x - rx) < 3.9 + radius && p.z > -138 && p.z < 82 &&
-        !crossings.some(c => p.z > c.z0 && p.z < c.z1 && c.open())) {
-      p.x = rx + (p.x >= rx ? 1 : -1) * (3.9 + radius);
-    }
     if (!unlocked.icePath) {
       const L = valley.lake, nx = (p.x - L.x) / (L.rx + radius), nz = (p.z - L.z) / (L.rz + radius);
       const q = nx * nx + nz * nz;
-      if (q < 1 && q > 0.0001) {
-        const s = 1 / Math.sqrt(q);
-        p.x = L.x + (p.x - L.x) * s; p.z = L.z + (p.z - L.z) * s;
+      if (q < 1) {
+        const sc = q > 0.0001 ? 1 / Math.sqrt(q) : 0;
+        if (!sc) { p.x = L.x + L.rx + radius; } else {
+        p.x = L.x + (p.x - L.x) * sc; p.z = L.z + (p.z - L.z) * sc; }
       }
     }
-    p.x = Math.max(-148, Math.min(148, p.x));
-    p.z = Math.max(-138, Math.min(82, p.z));
+    // Open water blocks walking/riding: stay on an island or an opened route.
+    if (!valley.islandAt(p.x, p.z, -radius * 0.4) && !onBridge(p.x, p.z)) {
+      let best = null, bd = 1e18;
+      for (const isl of valley.islands) {
+        const dx = (p.x - isl.x) / isl.rx, dz = (p.z - isl.z) / isl.rz, q = dx * dx + dz * dz;
+        if (q < bd) { bd = q; best = isl; }
+      }
+      const sc = 0.985 / Math.sqrt(bd);
+      p.x = best.x + (p.x - best.x) * sc;
+      p.z = best.z + (p.z - best.z) * sc;
+    }
+    p.x = Math.max(-150, Math.min(150, p.x));
+    p.z = Math.max(-125, Math.min(95, p.z));
+  }
+  function collideBoat(p) { // the boat floats: land pushes it back to open water
+    const isl = valley.islandAt(p.x, p.z, 1.5);
+    if (isl) {
+      const dx = (p.x - isl.x) / (isl.rx + 1.5), dz = (p.z - isl.z) / (isl.rz + 1.5);
+      const q = Math.sqrt(dx * dx + dz * dz) || 0.001, sc = 1.01 / q;
+      p.x = isl.x + (p.x - isl.x) * sc;
+      p.z = isl.z + (p.z - isl.z) * sc;
+    }
+    p.x = Math.max(-150, Math.min(150, p.x));
+    p.z = Math.max(-125, Math.min(95, p.z));
   }
 
   // ---- pickups: story items, quest items, memories
@@ -347,8 +429,10 @@
   function startGame() {
     if (state.started) return;
     state.started = true; audio();
+    const continued = !params.get('test') && !params.get('shot') && loadGame();
     $('opening').style.display = 'none';
-    showDialog('Eira', ['I know this valley… yet it feels like a dream I can barely remember.',
+    if (continued) showDialog('Eira', ['The bells remember where we left off. Let us continue.']);
+    else showDialog('Eira', ['I know these isles… yet they feel like a dream I can barely remember.',
       'Rowan, the bells are calling. Let us find where the seasons went.']);
     bell(659, 0.1, 0.08); bell(784, 0.45, 0.07);
   }
@@ -363,17 +447,24 @@
     if (!state.started) { if (k === 'enter' || k === ' ') startGame(); return; }
     if (k === 'tab') { e.preventDefault(); toggleMap(); return; }
     if (k === 'm') { toggleMap(); return; }
+    if (k === 'q') { toggleMenu(); return; }
+    if (k === 'h') { state.photo = !state.photo; document.body.classList.toggle('photo', state.photo); return; }
+    if (k === 'c') { callRowan(); return; }
+    if (k === 'escape' && state.menuOpen) { toggleMenu(false); return; }
     if (k === 'escape' && state.mapOpen) { toggleMap(false); return; }
     if (k === 'escape' || k === 'p') {
       state.paused = !state.paused;
       $('pause').style.display = state.paused ? 'flex' : 'none';
     }
-    if (k === 'n') { state.muted = !state.muted; if (master) master.gain.value = state.muted ? 0 : 0.5; }
+    if (k === 'n') { state.muted = !state.muted; if (master) master.gain.value = state.muted ? 0 : 0.55; }
     if (k === '+' || k === '=') state.zoom = Math.max(8, state.zoom - 2.2);
     if (k === '-' || k === '_') state.zoom = Math.min(34, state.zoom + 2.2);
-    if (state.paused || state.mapOpen) return;
-    if (k === ' ') { e.preventDefault(); if (state.grounded && !state.riding) { state.vy = 8.5; state.grounded = false; } }
-    if (k === 'e') toggleRide();
+    if (state.paused || state.mapOpen || state.menuOpen) return;
+    if (k === ' ') { e.preventDefault(); if (state.grounded && !state.riding && !state.boating) { state.vy = 8.5; state.grounded = false; } }
+    if (k === 'e') {
+      if (!state.boating && !state.riding && nearestDock(15) && dist2(hero.position, valley.boat.position) < 15) boardBoat();
+      else toggleRide();
+    }
     if (k === 'f') interact();
   });
   addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
@@ -382,8 +473,8 @@
   addEventListener('pointerup', () => drag = null);
   addEventListener('pointermove', e => {
     if (!drag) return;
-    yaw -= (e.clientX - drag[0]) * 0.005;
-    pitch = Math.max(0.06, Math.min(0.95, pitch + (e.clientY - drag[1]) * 0.004));
+    yaw -= (e.clientX - drag[0]) * 0.005 * state.settings.sens;
+    pitch = Math.max(0.06, Math.min(0.95, pitch + (e.clientY - drag[1]) * 0.004 * state.settings.sens));
     drag = [e.clientX, e.clientY];
   });
   addEventListener('resize', () => {
@@ -393,14 +484,51 @@
 
   function dist2(a, b) { const dx = a.x - b.x, dz = a.z - b.z; return Math.hypot(dx, dz); }
   function toggleRide() {
+    if (state.boating) { leaveBoat(); return; }
     if (state.riding) {
-      state.riding = false;
+      state.riding = false; hp.seated.visible = false;
+      hp.legs.forEach(l => l.visible = true);
       hero.position.set(stag.position.x + 3.2, 0, stag.position.z + 1);
       collide(hero.position, 0.9);
     } else if (dist2(hero.position, stag.position) < 8) {
-      state.riding = true; bell(784, 0, 0.07);
+      state.riding = true; hp.seated.visible = true;
+      hp.legs.forEach(l => l.visible = false);
+      bell(784, 0, 0.07);
       if (!state.moved) $('toast').style.opacity = '0';
     }
+  }
+  function callRowan() { // whistle: Rowan comes to the nearest shore and waits
+    if (state.riding || state.boating) return;
+    bell(1568, 0, 0.06); bell(1318, 0.18, 0.05);
+    stag.position.set(hero.position.x + 4.5, 0, hero.position.z + 2);
+    collide(stag.position, 1.6);
+    banner('ROWAN', 'The stag answers the bells', 1800);
+  }
+  function nearestDock(maxD) {
+    let best = null, bd = maxD || 16;
+    for (const d of valley.docks) {
+      const dd = Math.hypot(hero.position.x - d.boatX, hero.position.z - d.boatZ);
+      if (dd < bd) { bd = dd; best = d; }
+    }
+    return best;
+  }
+  function boardBoat() {
+    state.boating = true; state.riding = false;
+    hp.seated.visible = false; hp.legs.forEach(l => l.visible = true);
+    bell(659, 0, 0.07);
+    banner('THE LITTLE BOAT', 'WASD sail · E step ashore at a dock · Rowan crosses alone', 3200);
+  }
+  function leaveBoat() {
+    const dock = nearestDock(20);
+    if (!dock) { banner('OPEN WATER', 'Sail to a dock to step ashore', 2200); return; }
+    state.boating = false;
+    hero.position.set(dock.x, 0, dock.z);
+    // Rowan crossed by himself and is waiting on this shore.
+    stag.position.set(dock.x - 4, 0, dock.z + 3);
+    collide(stag.position, 1.6);
+    bell(784, 0, 0.07);
+    banner('ASHORE', 'Rowan is waiting for you', 2200);
+    saveGame();
   }
   function questReward(qid) {
     if (qid === 'quest_spring_bells') banner('THE HUM IS BACK', 'Bee trails mark the nearest memory on your map');
@@ -412,6 +540,16 @@
   function interact() {
     if (state.dialogQueue.length) { nextDialog(); return; }
     if (state.exchanging) return;
+    // Fast-travel bell: an opened isle's bell carries you back to Hearthvale.
+    for (const b of valley.bells) {
+      if (dist2(hero.position, b) < 5 && b.island !== 'hearth' && state.restored[b.island]) {
+        hero.position.set(2, 0, -10); stag.position.set(-2, 0, -6);
+        valley.boat.position.set(15, -0.9, -16);
+        [784, 1046, 1318].forEach((f, i) => bell(f, i * 0.2, 0.1));
+        banner('HEARTHVALE', 'The bell road brings you home', 2600);
+        saveGame(); return;
+      }
+    }
     // Ending: village heart tree after all seasons home.
     if (state.seasonsDone && !state.won && dist2(hero.position, { x: -16, z: -2 }) < 8) {
       state.won = true; state.endingSeen = true;
@@ -457,7 +595,7 @@
         const q = QUESTS[n.id], qs = state.quests[n.id];
         if (qs.stage === 'new') { qs.stage = 'active'; showDialog(n.name, [q.open]); }
         else if (qs.stage === 'active' && qs.have >= q.need) {
-          qs.stage = 'done'; showDialog(n.name, [q.done, q.reward]); questReward(n.id);
+          qs.stage = 'done'; showDialog(n.name, [q.done, q.reward]); questReward(n.id); saveGame();
         } else if (qs.stage === 'active')
           showDialog(n.name, [q.item + 's gathered: ' + qs.have + ' of ' + q.need + '. The valley thanks you.']);
         else showDialog(n.name, [q.done]);
@@ -471,29 +609,178 @@
     }
   }
 
+  // ---- journal menu, save / load (localStorage, offline)
+  const SAVE_KEY = 'where-seasons-wait-save-v2';
+  function saveGame() {
+    try {
+      localStorage.setItem(SAVE_KEY, JSON.stringify({
+        task: state.task, phase: state.phase, carried: state.carried, restored: state.restored,
+        seasonsDone: state.seasonsDone, won: state.won, memories: [...state.memories],
+        quests: state.quests, unlocked, settings: state.settings,
+        hero: [hero.position.x, hero.position.z],
+        taken: pickups.map(pk => pk.taken ? 1 : 0),
+      }));
+    } catch (e) { /* private mode */ }
+  }
+  function loadGame() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY); if (!raw) return false;
+      const d = JSON.parse(raw);
+      state.task = d.task; state.phase = d.phase; state.carried = d.carried;
+      state.restored = d.restored || {}; state.seasonsDone = !!d.seasonsDone; state.won = !!d.won;
+      state.memories = new Set(d.memories || []);
+      for (const q in QUESTS) if (d.quests && d.quests[q]) state.quests[q] = d.quests[q];
+      Object.assign(unlocked, d.unlocked || {});
+      if (d.settings) Object.assign(state.settings, d.settings);
+      for (const sn in state.restored) if (state.restored[sn]) {
+        valley.overlays[sn].visible = false;
+        const tw = valley.towers[sn]; tw.userData.held = sn;
+        tw.userData.orbMat.color.setHex(valley.SEASON[sn].glow);
+        tw.userData.orbMat.emissive.setHex(valley.SEASON[sn].glow);
+        tw.userData.beamMat.color.setHex(valley.SEASON[sn].glow);
+      }
+      if (state.restored.spring) valley.flowers.visible = true;
+      for (const r in unlocked) if (unlocked[r]) valley[r].visible = true;
+      if (state.quests.quest_autumn_table.stage === 'done') valley.ladder.visible = true;
+      if (state.quests.quest_winter_lights.stage === 'done') valley.lakeLanterns.visible = true;
+      (d.taken || []).forEach((t, i) => { if (t && pickups[i]) { pickups[i].taken = true; pickups[i].group.visible = false; } });
+      if (d.hero) hero.position.set(d.hero[0], 0, d.hero[1]);
+      stag.position.set(hero.position.x + 5, 0, hero.position.z + 3);
+      collide(stag.position, 1.6);
+      $('memCount').textContent = state.memories.size + '/10';
+      refreshGems(); setCarried(state.carried); setTaskCard();
+      return true;
+    } catch (e) { return false; }
+  }
+  const MENU_TABS = [['map', 'MAP'], ['quests', 'QUESTS'], ['memories', 'MEMORIES'], ['lore', 'LORE'], ['controls', 'CONTROLS'], ['settings', 'SETTINGS'], ['save', 'SAVE']];
+  function questUnlocked(qid) {
+    const season = { quest_spring_bells: 'spring', quest_summer_mill: 'summer', quest_autumn_table: 'autumn', quest_winter_lights: 'winter' }[qid];
+    return !!state.restored[season] || state.quests[qid].stage !== 'new';
+  }
+  function menuBodyHTML() {
+    const tab = state.menuTab;
+    if (tab === 'map') return '<h3>THE SEASON ISLES</h3>' + valley.islands.map(isl => {
+      const open = isl.id === 'hearth' || state.restored[isl.id];
+      return '<div class="row' + (open ? '' : ' locked') + '"><span>' + (open ? isl.name : '?? — a lost isle') +
+        '</span><span>' + (open ? 'charted in colour' : 'grey on the map') + '</span></div>';
+    }).join('') + '<p style="margin-top:8px">Press <b>M</b> for the full chart with your position. Sail the boat between docks; opened seasons grow bridge routes.</p>';
+    if (tab === 'quests') {
+      let h = '<h3>MAIN STORY — THE FOUR RETURNS</h3>';
+      TASKS.forEach((t, i) => {
+        if (i < state.task || state.seasonsDone) h += '<div class="row"><span>' + CHAPTERS[i].towerName + ' · ' + t.title + '</span><span class="done">done ✓</span></div>';
+        else if (i === state.task) h += '<div class="row"><span>' + (state.phase === 'item' ? 'Find the ' + CHAPTERS[i].item : t.title) + '</span><span>current ★</span></div>';
+        else h += '<div class="row locked"><span>??</span><span>not yet revealed</span></div>';
+      });
+      h += '<h3>VOICES OF THE ISLES</h3>';
+      for (const qid in QUESTS) {
+        const q = QUESTS[qid], qs = state.quests[qid];
+        if (!questUnlocked(qid)) h += '<div class="row locked"><span>??</span><span>someone is waiting…</span></div>';
+        else h += '<div class="row"><span>' + q.npc + ' — gather ' + q.need + ' ' + q.item + 's</span><span class="' +
+          (qs.stage === 'done' ? 'done' : '') + '">' + (qs.stage === 'done' ? 'done ✓' : qs.have + '/' + q.need) + '</span></div>';
+      }
+      return h;
+    }
+    if (tab === 'memories') return '<h3>MEMORIES OF THE VALLEY · ' + state.memories.size + '/10</h3>' +
+      MEMORIES.map(([name, x, z, line], i) => state.memories.has(i)
+        ? '<div class="row"><span>✦ ' + name + '</span><span style="text-align:right;max-width:55%">' + line + '</span></div>'
+        : '<div class="row locked"><span>??</span><span>not yet remembered</span></div>').join('');
+    if (tab === 'lore') {
+      let h = '<h3>THE VALLEY THAT FORGOT</h3><p>Long ago four guardians kept a promise: every season must arrive, flourish, and make room for the next. Eira, the last Keeper, tried to hold all four seasons still to save a dying tree — and the Seedglass fractured. The seasons fled to the wrong isles.</p>';
+      const lore = [
+        ['autumn', 'AUTUMN ISLE', 'Goldroot’s orchard froze under winter. Fenna still sets the village table for a harvest that never came.'],
+        ['winter', 'WINTER ISLE', 'Blossom drifts on Frostbell’s snow. Sanna keeps the lake lanterns, waiting for true ice.'],
+        ['spring', 'SPRING ISLE', 'Summer scorched Bloomwatch gold. Mira’s bees hum in the wrong key.'],
+        ['summer', 'SUMMER ISLE', 'Autumn leaves bury Sunspire’s wheat. Tomas’s mill sleeps until the sheaves return.'],
+      ];
+      for (const [sn, name, text] of lore)
+        h += state.restored[sn] || TASKS[state.task] && TASKS[state.task].season === sn
+          ? '<h3>' + name + '</h3><p>' + text + '</p>'
+          : '<h3>??</h3><p class="locked">This page is still grey.</p>';
+      if (state.won) h += '<h3>A VALLEY THAT BREATHES AGAIN</h3><p>A home is not something we keep frozen. It is something we care for, as it changes.</p>';
+      return h;
+    }
+    if (tab === 'controls') return '<h3>CONTROLS</h3>' +
+      [['WASD', 'move / sail'], ['Shift', 'run'], ['Space', 'jump'], ['E', 'ride Rowan · board / leave the boat at a dock'],
+       ['F', 'talk · take · return a season · ring a travel bell'], ['C', 'call Rowan'], ['Mouse drag', 'camera'],
+       ['Wheel / + −', 'zoom'], ['M / Tab', 'isle map'], ['Q', 'journal menu'], ['H', 'photo mode (hide HUD)'],
+       ['N', 'mute'], ['Esc / P', 'pause']].map(([k, v]) => '<div class="row"><span><b>' + k + '</b></span><span>' + v + '</span></div>').join('');
+    if (tab === 'settings') return '<h3>SETTINGS</h3>' +
+      '<label>Music volume <input type="range" id="setMusic" min="0" max="100" value="' + Math.round(state.settings.music * 100) + '"></label>' +
+      '<label>Sound volume <input type="range" id="setSfx" min="0" max="100" value="' + Math.round(state.settings.sfx * 100) + '"></label>' +
+      '<label>Camera sensitivity <input type="range" id="setSens" min="40" max="200" value="' + Math.round(state.settings.sens * 100) + '"></label>' +
+      '<label>Graphics quality <select id="setQuality"><option value="high"' + (state.settings.quality === 'high' ? ' selected' : '') + '>High — shadows</option>' +
+      '<option value="low"' + (state.settings.quality === 'low' ? ' selected' : '') + '>Low — faster</option></select></label>' +
+      '<p>Music changes by isle: spring kalimba and flute, summer strings and wood, autumn sparse kalimba, winter lone bells.</p>';
+    return '<h3>SAVE</h3><p>Progress saves automatically after every season, quest, and landing.</p>' +
+      '<span class="btn" id="btnSave">Save now</span><span class="btn" id="btnLoad">Continue saved</span><span class="btn" id="btnNew">New journey</span>' +
+      '<p id="saveMsg" style="margin-top:8px"></p>';
+  }
+  function renderMenu() {
+    $('menuTabs').innerHTML = MENU_TABS.map(([id, label]) =>
+      '<button data-tab="' + id + '"' + (state.menuTab === id ? ' class="on"' : '') + '>' + label + '</button>').join('');
+    $('menuBody').innerHTML = menuBodyHTML();
+    $('menuTabs').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { state.menuTab = b.dataset.tab; renderMenu(); }));
+    const bind = (id, fn) => { const el = $(id); if (el) el.addEventListener('input', () => fn(el)); };
+    bind('setMusic', el => { state.settings.music = el.value / 100; if (musicBus) musicBus.gain.value = state.settings.music; saveGame(); });
+    bind('setSfx', el => { state.settings.sfx = el.value / 100; if (sfxBus) sfxBus.gain.value = state.settings.sfx; saveGame(); });
+    bind('setSens', el => { state.settings.sens = el.value / 100; saveGame(); });
+    const q = $('setQuality');
+    if (q) q.addEventListener('change', () => {
+      state.settings.quality = q.value;
+      renderer.shadowMap.enabled = q.value === 'high';
+      renderer.setPixelRatio(q.value === 'high' ? Math.min(devicePixelRatio, 1.75) : 1);
+      scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+      saveGame();
+    });
+    const bs = $('btnSave'), bl = $('btnLoad'), bn = $('btnNew');
+    if (bs) bs.addEventListener('click', () => { saveGame(); $('saveMsg').textContent = 'Saved. The bells remember.'; });
+    if (bl) bl.addEventListener('click', () => { $('saveMsg').textContent = loadGame() ? 'Journey continued.' : 'No saved journey yet.'; renderMenu(); });
+    if (bn) bn.addEventListener('click', () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); });
+  }
+  function toggleMenu(force) {
+    state.menuOpen = force !== undefined ? force : !state.menuOpen;
+    $('menu').style.display = state.menuOpen ? 'flex' : 'none';
+    if (state.menuOpen) renderMenu();
+  }
+
   // ---- minimap + compass
   const mm = $('minimap').getContext('2d');
+  const ISLE_COL = { hearth: '#8fbc62', autumn: '#e08a44', winter: '#dfeaf2', spring: '#7ec850', summer: '#e8c95e' };
+  function isleOpen(id) { return id === 'hearth' || !!state.restored[id]; }
+  function drawIsleShape(c, isl, X, Y, sx, sy) {
+    c.beginPath();
+    isl.pts.forEach(([x, z], i) => i ? c.lineTo(X(x), Y(z)) : c.moveTo(X(x), Y(z)));
+    c.closePath();
+    c.fillStyle = isleOpen(isl.id) ? ISLE_COL[isl.id] : '#8d929e';
+    c.fill();
+    c.strokeStyle = isleOpen(isl.id) ? 'rgba(58,44,76,.55)' : 'rgba(40,44,56,.7)';
+    c.lineWidth = 1.6; c.stroke();
+    if (!isleOpen(isl.id)) { // fog hatch on lost isles
+      c.save(); c.clip(); c.strokeStyle = 'rgba(255,255,255,.28)'; c.lineWidth = 5;
+      for (let i = -6; i < 12; i++) {
+        c.beginPath();
+        c.moveTo(X(isl.x - isl.rx) + i * 18 * sx, Y(isl.z + isl.rz));
+        c.lineTo(X(isl.x - isl.rx) + i * 18 * sx + 60 * sx, Y(isl.z - isl.rz));
+        c.stroke();
+      }
+      c.restore();
+    }
+  }
   function drawMinimap() {
-    const S = 160, C = S / 2, k = S / 320;
+    const S = 160, k = S / 330;
+    const X = x => S / 2 + x * k, Y = z => S / 2 + (z + 14) * k;
     mm.clearRect(0, 0, S, S);
-    [['#7ec850', 0, C], ['#e8c95e', C, C], ['#dfeaf2', 0, 0], ['#e08a44', C, 0]]
-      .forEach(([c, x, y]) => { mm.fillStyle = c; mm.fillRect(x, y, C, C); });
-    mm.strokeStyle = '#3f9fd8'; mm.lineWidth = 5; mm.beginPath();
-    mm.moveTo(C + 14 * k, S); mm.quadraticCurveTo(C + 6 * k, C, C + 12 * k, 0); mm.stroke();
+    mm.fillStyle = '#2e7ab8'; mm.fillRect(0, 0, S, S);
+    for (const isl of valley.islands) drawIsleShape(mm, isl, X, Y, k, k);
     const cols = { spring: '#4e9e3e', summer: '#d98a2e', autumn: '#b83a2e', winter: '#7ab8d8' };
-    for (const s in valley.towers) {
-      const u = valley.towers[s].userData;
-      mm.fillStyle = cols[s]; mm.strokeStyle = '#3a2c4c'; mm.lineWidth = 2;
-      mm.beginPath(); mm.arc(C + u.x * k, C + (u.z + 28) * k, 6, 0, 7); mm.fill(); mm.stroke();
-      if (state.restored[s]) { mm.fillStyle = '#fff'; mm.font = 'bold 10px Nunito'; mm.fillText('✓', C + u.x * k - 4, C + (u.z + 28) * k + 4); }
+    for (const sn in valley.towers) {
+      const u = valley.towers[sn].userData;
+      mm.fillStyle = isleOpen(sn) ? cols[sn] : '#5a606e'; mm.strokeStyle = '#3a2c4c'; mm.lineWidth = 2;
+      mm.beginPath(); mm.arc(X(u.x), Y(u.z), 5, 0, 7); mm.fill(); mm.stroke();
     }
-    if (!state.won && !state.seasonsDone) {
-      const u = valley.towers[TASKS[state.task].season].userData;
-      mm.fillStyle = '#fff'; mm.font = 'bold 15px Fredoka';
-      mm.fillText('★', C + u.x * k - 7, C + (u.z + 28) * k - 9);
-    }
-    const hx = C + hero.position.x * k, hy = C + (hero.position.z + 28) * k;
-    mm.save(); mm.translate(hx, hy); mm.rotate(-hero.rotation.y + Math.PI);
+    const tp = currentTarget();
+    if (tp && !state.won) { mm.fillStyle = '#fff'; mm.font = 'bold 14px Fredoka'; mm.fillText('★', X(tp.x) - 6, Y(tp.z) - 7); }
+    mm.save(); mm.translate(X(hero.position.x), Y(hero.position.z)); mm.rotate(-hero.rotation.y + Math.PI);
     mm.fillStyle = '#b83a2e'; mm.strokeStyle = '#fff'; mm.lineWidth = 2;
     mm.beginPath(); mm.moveTo(0, -8); mm.lineTo(5, 6); mm.lineTo(-5, 6); mm.closePath(); mm.fill(); mm.stroke();
     mm.restore();
@@ -511,33 +798,41 @@
     if (state.mapOpen) drawFullMap();
   }
   function drawFullMap() {
-    const c = $('fullmapCanvas').getContext('2d'), W = 620, H = 430;
-    const X = x => W / 2 + x * 1.85, Y = z => H / 2 + (z + 28) * 1.55;
+    const c = $('fullmapCanvas').getContext('2d'), W = 620, H = 398;
+    const X = x => W / 2 + x * 1.88, Y = z => H / 2 + (z + 14) * 1.48;
     c.clearRect(0, 0, W, H);
-    c.fillStyle = '#7ec850'; c.fillRect(0, H / 2 - 12, W / 2, H / 2 + 12);
-    c.fillStyle = '#e8c95e'; c.fillRect(W / 2, H / 2 - 12, W / 2, H / 2 + 12);
-    c.fillStyle = '#dfeaf2'; c.fillRect(0, 0, W / 2, H / 2 - 12);
-    c.fillStyle = '#e08a44'; c.fillRect(W / 2, 0, W / 2, H / 2 - 12);
-    c.fillStyle = 'rgba(246,236,216,.9)'; c.font = 'bold 13px Fredoka'; c.textAlign = 'center';
-    c.fillText('SPRING MEADOW', W * 0.25, H - 16); c.fillText('SUMMER WHEATFIELDS', W * 0.75, H - 16);
-    c.fillText('WINTER SNOWFIELDS', W * 0.25, 24); c.fillText('AUTUMN ORCHARD', W * 0.75, 24);
-    c.strokeStyle = '#3f9fd8'; c.lineWidth = 9; c.beginPath();
-    for (let z = 82; z >= -138; z -= 8) { const x = X(valley.riverX(z)), y = Y(z); z === 82 ? c.moveTo(x, y) : c.lineTo(x, y); }
-    c.stroke();
-    c.fillStyle = '#2e7ab8'; c.beginPath();
-    c.ellipse(X(valley.lake.x), Y(valley.lake.z), valley.lake.rx * 1.85, valley.lake.rz * 1.55, 0, 0, 7); c.fill();
+    c.fillStyle = '#2e7ab8'; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2;
+    for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(W / 2, H / 2, 40 + i * 34, 0, 7); c.stroke(); }
+    for (const isl of valley.islands) drawIsleShape(c, isl, X, Y, 1.88, 1.48);
+    c.textAlign = 'center';
+    for (const isl of valley.islands) {
+      c.font = 'bold 14px Fredoka';
+      c.fillStyle = isleOpen(isl.id) ? '#2c2440' : '#e8ecf2';
+      if (isl.id !== 'hearth') c.fillText(isleOpen(isl.id) ? isl.name.toUpperCase() : '??', X(isl.x), Y(isl.z - isl.rz * 0.6));
+    }
+    // opened bridge routes
+    c.lineWidth = 6; c.lineCap = 'round';
+    if (unlocked.leafBridge) { c.strokeStyle = '#e06a2c'; c.beginPath(); c.moveTo(X(-18), Y(-60)); c.lineTo(X(14), Y(-60)); c.stroke(); }
+    if (unlocked.plantBridge) { c.strokeStyle = '#5a8a3e'; c.beginPath(); c.moveTo(X(-16), Y(36)); c.lineTo(X(16), Y(36)); c.stroke(); }
+    if (unlocked.ford) { c.strokeStyle = '#d8bd8a'; c.beginPath(); c.moveTo(X(6), Y(17)); c.lineTo(X(26), Y(11)); c.stroke(); }
+    if (unlocked.icePath) { c.fillStyle = 'rgba(216,242,255,.9)'; c.beginPath(); c.ellipse(X(valley.lake.x), Y(valley.lake.z), 28, 16, 0, 0, 7); c.fill(); }
     const towerNames = { spring: 'Bloomwatch', summer: 'Sunspire', autumn: 'Goldroot', winter: 'Frostbell' };
     const cols = { spring: '#4e9e3e', summer: '#d98a2e', autumn: '#b83a2e', winter: '#7ab8d8' };
     for (const sn in valley.towers) {
       const u = valley.towers[sn].userData;
-      c.fillStyle = cols[sn]; c.strokeStyle = '#3a2c4c'; c.lineWidth = 2;
+      c.fillStyle = isleOpen(sn) ? cols[sn] : '#5a606e'; c.strokeStyle = '#3a2c4c'; c.lineWidth = 2;
       c.beginPath(); c.arc(X(u.x), Y(u.z), 9, 0, 7); c.fill(); c.stroke();
-      c.fillStyle = '#2c2440'; c.font = 'bold 12px Fredoka';
-      c.fillText(towerNames[sn] + (state.restored[sn] ? ' ✓' : ''), X(u.x), Y(u.z) - 14);
+      c.fillStyle = isleOpen(sn) ? '#2c2440' : '#e8ecf2'; c.font = 'bold 12px Fredoka';
+      c.fillText(isleOpen(sn) ? towerNames[sn] + ' ✓' : '??', X(u.x), Y(u.z) - 14);
+    }
+    for (const d of valley.docks) {
+      c.fillStyle = '#fff'; c.font = 'bold 15px Fredoka';
+      c.fillText('⚓', X(d.boatX), Y(d.boatZ) + 5);
     }
     c.fillStyle = '#5a4030'; c.font = 'bold 13px Fredoka';
-    c.fillText('⌂ Hearthvale', X(-18), Y(0) - 12);
-    for (const n of valley.npcs) if (n.id && state.quests[n.id].stage !== 'done') {
+    c.fillText('⌂ Hearthvale', X(-20), Y(-8));
+    for (const n of valley.npcs) if (n.id && state.quests[n.id].stage !== 'done' && questUnlocked(n.id)) {
       c.fillStyle = '#fff'; c.strokeStyle = '#b83a2e'; c.lineWidth = 2;
       const x = X(n.x), y = Y(n.z);
       c.beginPath(); c.moveTo(x, y - 8); c.lineTo(x + 7, y); c.lineTo(x, y + 8); c.lineTo(x - 7, y); c.closePath(); c.fill(); c.stroke();
@@ -545,7 +840,7 @@
     }
     c.fillStyle = '#f2a7c3'; c.font = 'bold 13px Fredoka';
     for (const pk of pickups) if (pk.kind === 'memory' && !pk.taken) c.fillText('✦', X(pk.x), Y(pk.z) + 4);
-    if (state.quests.quest_spring_bells.stage === 'done') { // bee trail to nearest memory
+    if (state.quests.quest_spring_bells.stage === 'done') {
       let best = null, bd = 1e9;
       for (const pk of pickups) if (pk.kind === 'memory' && !pk.taken) {
         const d = dist2(hero.position, pk); if (d < bd) { bd = d; best = pk; }
@@ -556,9 +851,12 @@
     const tp = currentTarget();
     if (tp) { c.fillStyle = '#fff'; c.strokeStyle = '#b83a2e'; c.font = 'bold 24px Fredoka';
       c.fillText('★', X(tp.x), Y(tp.z) - 16); }
+    // current position + facing, always visible
     c.save(); c.translate(X(hero.position.x), Y(hero.position.z)); c.rotate(-hero.rotation.y + Math.PI);
-    c.fillStyle = '#b83a2e'; c.strokeStyle = '#fff'; c.lineWidth = 2;
-    c.beginPath(); c.moveTo(0, -11); c.lineTo(7, 8); c.lineTo(-7, 8); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.fillStyle = '#b83a2e'; c.strokeStyle = '#fff'; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(0, -12); c.lineTo(8, 9); c.lineTo(-8, 9); c.closePath(); c.fill(); c.stroke(); c.restore();
+    c.fillStyle = '#fff'; c.font = 'bold 11px Fredoka';
+    c.fillText('YOU', X(hero.position.x), Y(hero.position.z) + 24);
     c.textAlign = 'left';
   }
   function currentTarget() {
@@ -572,35 +870,52 @@
   function stage(shot) {
     $('toast').style.display = 'none';
     state.started = true; $('opening').style.display = 'none';
-    if (shot === 'world') { // promotional cover staged from the real build
-      hero.position.set(-2, 0, 34); hero.rotation.y = Math.PI; hero.scale.setScalar(1.5);
-      stag.position.set(6.5, 0, 29); stag.rotation.y = 2.75; stag.scale.setScalar(1.3);
-      yaw = -0.05; pitch = 0.5; camDist = 17;
+    if (shot === 'world') { // promotional cover: heroine, stag, boat, lost isles beyond the sea
+      hero.position.set(-6, 0, 10); hero.rotation.y = 0.35; hero.scale.setScalar(1.5);
+      stag.position.set(4, 0, 2); stag.rotation.y = 2.9; stag.scale.setScalar(1.3);
+      valley.boat.position.set(13, -0.9, -14); valley.boat.rotation.y = 0.7;
+      yaw = -0.22; pitch = 0.4; camDist = 20;
       const t = document.createElement('div');
-      t.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;pointer-events:none;text-shadow:0 3px 16px rgba(20,16,50,.95)">' +
+      t.innerHTML = '<div style="position:absolute;left:0;right:0;bottom:24px;text-align:center;color:#fff;pointer-events:none;text-shadow:0 3px 16px rgba(20,16,50,.95)">' +
         '<div style="font-family:Fredoka;font-size:40px;letter-spacing:3px;line-height:1">WHERE SEASONS WAIT</div>' +
-        '<div style="font-size:14px;color:#ffe9bd;font-weight:700;margin-top:5px">Swap seasons across 4 biomes to open routes · ride the great stag · no combat</div></div>';
+        '<div style="font-size:14px;color:#ffe9bd;font-weight:700;margin-top:5px">Sail four season isles · carry each season home · ride the great stag · no combat</div></div>';
       document.body.appendChild(t);
     }
-    if (shot === 'journey') { // riding the stag over the opened leaf bridge
-      ['autumn'].forEach(s => { state.restored[s] = true; valley.overlays[s].visible = false; });
+    if (shot === 'journey') { // chart half in colour, half still grey
+      ['autumn', 'winter'].forEach(sn => { state.restored[sn] = true; valley.overlays[sn].visible = false; });
       valley.leafBridge.visible = true; unlocked.leafBridge = true;
-      state.task = 1; setCarried('winter'); refreshGems();
-      stag.position.set(10, 0, -42); stag.rotation.y = -Math.PI; state.riding = true;
-      hero.position.set(10, 0, -42); yaw = Math.PI / 2 - 0.42; pitch = 0.36; camDist = 20;
+      valley.icePath.visible = true; unlocked.icePath = true;
+      state.task = 2; state.phase = 'item'; setCarried('spring'); refreshGems(); setTaskCard();
+      hero.position.set(-8, 0, 4); hero.rotation.y = 2.6;
+      stag.position.set(-1, 0, 0);
+      toggleMap(true);
     }
-    if (shot === 'mechanic') { // mid-exchange wave at the orchard tower
-      hero.position.set(9, 0, -50); hero.rotation.y = 0; stag.position.set(20, 0, -49); stag.rotation.y = 2.6;
-      yaw = 0.18; pitch = 0.24; camDist = 23; state.phase = 'tower'; setTaskCard(); startExchange('autumn');
-      state.exchanging.t = 1.5;
+    if (shot === 'mechanic') { // seated on Rowan, boat at the autumn dock behind
+      ['autumn'].forEach(sn => { state.restored[sn] = true; valley.overlays[sn].visible = false; });
+      valley.leafBridge.visible = true; unlocked.leafBridge = true;
+      state.task = 1; setCarried('winter'); refreshGems(); setTaskCard();
+      stag.position.set(30, 0, -44); stag.rotation.y = 0.15; stag.scale.setScalar(1.15);
+      hero.position.set(30, 1.55, -44); state.riding = true;
+      hp.seated.visible = true; hp.legs.forEach(l => l.visible = false);
+      valley.boat.position.set(16, -0.9, -37); valley.boat.rotation.y = 0.5;
+      yaw = 0.28; pitch = 0.3; camDist = 18;
     }
-    if (shot === 'life') { // village, NPC, stag, restored spring flowers
-      state.restored.spring = true; valley.overlays.spring.visible = false; valley.flowers.visible = true;
-      refreshGems();
-      hero.position.set(-11, 0, 7); hero.rotation.y = 0.4;
-      stag.position.set(-5, 0, 2); stag.rotation.y = 2.9;
-      yaw = 0.75; pitch = 0.34; camDist = 18;
-      showDialog('Mara', ['Keeper… you came back to Hearthvale. The seasons are turning home.']);
+    if (shot === 'life') { // mid-exchange at Goldroot: wave, quest HUD, dialog
+      hero.position.set(41, 0, -51); hero.rotation.y = 0.9;
+      stag.position.set(35, 0, -46); stag.rotation.y = 2.6;
+      valley.boat.position.set(14, -0.9, -40);
+      yaw = 0.85; pitch = 0.34; camDist = 27; state.phase = 'tower'; setTaskCard();
+      startExchange('autumn'); state.exchanging.t = 1.4;
+      showDialog('Fenna', ['Autumn is coming home, Keeper. The orchard remembers you.']); clearTimeout(nextDialog._t);
+    }
+    if (shot === 'seated') { // close side proof of the seated pose
+      stag.position.set(30, 0, -44); stag.rotation.y = 0.15; stag.scale.setScalar(1.15);
+      hero.position.set(30, 1.62, -44); hero.scale.setScalar(1.15); state.riding = true;
+      hp.seated.visible = true; hp.legs.forEach(l => l.visible = false);
+      yaw = 0.3; pitch = 0.18; camDist = 13.5;
+      $('task').style.display = 'none'; $('minimapWrap').style.display = 'none';
+      $('compass').style.display = 'none'; $('seasons').style.display = 'none';
+      $('memories').style.display = 'none'; $('region').style.display = 'none';
     }
   }
 
@@ -614,11 +929,11 @@
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
     if (!state.paused) {
       updateExchange(dt);
-      const mover = state.riding ? stag : hero;
-      const speed = (keys.shift ? 16 : 9) * (state.riding ? 1.75 : 1);
+      const mover = state.boating ? valley.boat : state.riding ? stag : hero;
+      const speed = state.boating ? (keys.shift ? 21 : 14) : (keys.shift ? 16 : 9) * (state.riding ? 1.75 : 1);
       let ix = 0, iz = 0;
       if (keys.w) iz += 1; if (keys.s) iz -= 1; if (keys.a) ix -= 1; if (keys.d) ix += 1;
-      const moving = (ix || iz) && !state.exchanging && state.started && !state.mapOpen;
+      const moving = (ix || iz) && !state.exchanging && state.started && !state.mapOpen && !state.menuOpen;
       if (moving) {
         if (!state.moved) { state.moved = true; clearTimeout(toastTimer); setTimeout(() => $('toast').style.opacity = '0', 2500); }
         const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = -fz, rz = fx;
@@ -626,25 +941,36 @@
         const len = Math.hypot(dx, dz); dx /= len; dz /= len;
         mover.position.x += dx * speed * dt;
         mover.position.z += dz * speed * dt;
-        collide(mover.position, state.riding ? 1.6 : 0.9);
-        const targetRot = state.riding ? Math.atan2(dx, dz) - Math.PI / 2 : Math.atan2(dx, dz) + Math.PI;
+        if (state.boating) collideBoat(mover.position);
+        else collide(mover.position, state.riding ? 1.6 : 0.9);
+        const targetRot = state.boating ? Math.atan2(dx, dz) - Math.PI / 2
+          : state.riding ? Math.atan2(dx, dz) - Math.PI / 2 : Math.atan2(dx, dz) + Math.PI;
         let diff = targetRot - mover.rotation.y;
         while (diff > Math.PI) diff -= Math.PI * 2;
         while (diff < -Math.PI) diff += Math.PI * 2;
         mover.rotation.y += diff * Math.min(1, dt * 7);
       }
       // hero vertical: jump + walk bob; stag companion follow
-      if (state.riding) {
-        hero.position.set(stag.position.x, 3.55 + (moving ? Math.abs(Math.sin(t * 6)) * 0.14 : 0), stag.position.z);
+      if (state.boating) {
+        hero.position.set(valley.boat.position.x, 0.55 + Math.sin(t * 1.8) * 0.12, valley.boat.position.z);
+        hero.rotation.y = valley.boat.rotation.y + Math.PI / 2 + Math.PI;
+        valley.boat.position.y = -0.9 + Math.sin(t * 1.8) * 0.12;
+        valley.boat.rotation.z = Math.sin(t * 1.4) * 0.035;
+      } else if (state.riding) {
+        // Seated in the saddle: hips low, thighs forward, shins down the stag's sides.
+        hero.position.set(stag.position.x, 1.62 + (moving ? Math.abs(Math.sin(t * 6)) * 0.12 : 0), stag.position.z);
         hero.rotation.y = stag.rotation.y + Math.PI / 2 + Math.PI;
-        hp.legs[0].rotation.x = -1.25; hp.legs[1].rotation.x = -1.25; // seated, knees bent over the saddle
+        hp.seated.visible = true;
       } else {
         if (!state.grounded) {
           hero.position.y += state.vy * dt; state.vy -= 26 * dt;
           if (hero.position.y <= 0) { hero.position.y = 0; state.grounded = true; }
         } else hero.position.y = moving ? Math.abs(Math.sin(walkPhase)) * 0.16 : Math.sin(t * 1.6) * 0.035;
         const dStag = dist2(stag.position, hero.position);
-        if (dStag > 10) {
+        if (dStag > 75 && !state.boating) { // Rowan crossed alone and waits nearby
+          stag.position.set(hero.position.x + 5, 0, hero.position.z + 3);
+          collide(stag.position, 1.6);
+        } else if (dStag > 10 && !state.boating) {
           const dx = hero.position.x - stag.position.x, dz = hero.position.z - stag.position.z;
           const len = Math.hypot(dx, dz), sp2 = Math.min(20, 6 + dStag * 0.55);
           stag.position.x += dx / len * sp2 * dt;
@@ -657,7 +983,7 @@
       }
       walkPhase += dt * (moving ? (keys.shift ? 13 : 9.5) : 0);
       const swing = moving ? Math.sin(walkPhase) * 0.55 : 0;
-      if (!state.riding) { hp.legs[0].rotation.x = swing; hp.legs[1].rotation.x = -swing; }
+      if (!state.riding && !state.boating) { hp.legs[0].rotation.x = swing; hp.legs[1].rotation.x = -swing; }
       if (moving && state.started) { // footsteps / hooves
         state._step = (state._step || 0) + dt * (state.riding ? 2.6 : keys.shift ? 2.4 : 1.8);
         if (state._step > 1) { state._step = 0; thud(state.riding ? 0.07 : 0.035, state.riding ? 70 : 95); }
@@ -672,7 +998,7 @@
       for (let i = 0; i < bp.count; i++) bp.setZ(i, Math.sin(t * 4 + bp.getX(i) * 3) * 0.14 * (0.75 - bp.getX(i)));
       bp.needsUpdate = true;
       // stag life: breathing, head sway, tail, legs while riding
-      stag.scale.setScalar(1.05 + Math.sin(t * 1.7) * 0.008);
+      if (!camDist) stag.scale.setScalar(1.05 + Math.sin(t * 1.7) * 0.008);
       sp.head.rotation.z = Math.sin(t * 0.9) * 0.09;
       sp.head.rotation.y = Math.sin(t * 0.6) * 0.16;
       sp.tail.rotation.x = Math.sin(t * 2.6) * 0.4;
@@ -709,14 +1035,22 @@
         pk.group.visible = pk.kind !== 'story' || pk.chapter === state.task;
       }
       if (state.quests.quest_summer_mill.stage === 'done') valley.millBlades.rotation.z += dt * 0.9;
-      if (window.__amb && AC && !state.muted) { // biome ambience crossfade
-        const bx = hero.position.x, bz = hero.position.z;
-        const nearRiver = Math.max(0, 1 - Math.abs(bx - valley.riverX(bz)) / 26);
-        const nearLake = Math.max(0, 1 - Math.hypot(bx - valley.lake.x, bz - valley.lake.z) / 34);
-        window.__amb.water.g.gain.value += (Math.max(nearRiver, nearLake) * 0.05 - window.__amb.water.g.gain.value) * dt * 2;
-        window.__amb.leaves.g.gain.value += ((bx > 0 && bz < 0 ? 0.03 : bx < 0 && bz > 0 ? 0.018 : 0.006) - window.__amb.leaves.g.gain.value) * dt * 2;
-        window.__amb.wind.g.gain.value += ((bz < -18 && bx < 0 ? 0.05 : 0.026) - window.__amb.wind.g.gain.value) * dt * 2;
+      // weather follows the hero, tinted and falling by isle
+      const region = regionOf(hero.position.x, hero.position.z);
+      const wcfg = WEATHER[region] || WEATHER.sea;
+      weather.material.color.setHex(wcfg[0]); weather.material.size = wcfg[1];
+      weather.position.set(hero.position.x, 0, hero.position.z);
+      for (let i = 0; i < 420; i++) {
+        weatherPos[i * 3 + 1] -= wcfg[2] * dt * (0.7 + (i % 5) * 0.12);
+        weatherPos[i * 3] += Math.sin(t * 1.6 + i) * dt * 1.6;
+        if (weatherPos[i * 3 + 1] < 0) weatherPos[i * 3 + 1] = 26;
       }
+      weatherGeo.attributes.position.needsUpdate = true;
+      const islNow = valley.islandAt(hero.position.x, hero.position.z, 4);
+      const regionLabel = state.boating ? '⛵ OPEN SEA' : islNow ? '⌂ ' + islNow.name.toUpperCase() : '⛵ OPEN SEA';
+      if ($('region').textContent !== regionLabel) $('region').textContent = regionLabel;
+      valley.bells.forEach((b, i) => { b.mesh.rotation.z = Math.sin(t * 2 + i * 1.7) * 0.12; });
+      if (!state.boating) valley.boat.position.y = -0.9 + Math.sin(t * 1.8) * 0.1;
       // prompt + distance
       const prompt = $('prompt');
       let shown = '';
@@ -731,13 +1065,17 @@
         if (!pk.taken && pk.kind !== 'story' && dist2(hero.position, pk) < 4.2) shown = '<b>F</b> Take ' + pk.name;
       if (!shown) for (const n of valley.npcs) if (dist2(hero.position, n) < 6.5)
         shown = '<b>F</b> Talk to ' + (n.name || 'villager');
-      if (!shown && !state.riding && dist2(hero.position, stag.position) < 8) shown = '<b>E</b> Ride Rowan';
+      if (!shown && state.boating) shown = nearestDock(20) ? '<b>E</b> Step ashore — Rowan is waiting' : 'Sail to a ⚓ dock to step ashore';
+      if (!shown && !state.boating && nearestDock(15) && dist2(hero.position, valley.boat.position) < 15) shown = '<b>E</b> Board the boat';
+      if (!shown) for (const b of valley.bells)
+        if (b.island !== 'hearth' && state.restored[b.island] && dist2(hero.position, b) < 5) shown = '<b>F</b> Ring the bell — return to Hearthvale';
+      if (!shown && !state.riding && !state.boating && dist2(hero.position, stag.position) < 8) shown = '<b>E</b> Ride Rowan · <b>C</b> call';
       if (!shown && state.riding) shown = '<b>E</b> Leave Rowan';
       if (shown) { prompt.innerHTML = shown; prompt.style.display = 'block'; }
       else prompt.style.display = 'none';
     }
     // third-person camera, close and low; slight ground clamp avoids clipping
-    const focus = state.riding ? stag.position : hero.position;
+    const focus = state.boating ? valley.boat.position : state.riding ? stag.position : hero.position;
     let dist = camDist || state.zoom * (state.riding ? 1.15 : 1);
     for (let tries = 0; tries < 6; tries++) { // pull in instead of clipping towers/trees
       const cx = focus.x + Math.sin(yaw) * Math.cos(pitch) * dist;
@@ -757,7 +1095,7 @@
   tick();
 
   // ---- self-test hook (?test=1): full playthrough probes
-  window.__wsw = { state, unlocked, hero, stag, valley, interact, collide, TASKS, pickups, toggleMap, startGame, toggleRide };
+  window.__wsw = { state, unlocked, hero, stag, valley, interact, collide, collideBoat, TASKS, pickups, toggleMap, toggleMenu, startGame, toggleRide, boardBoat, leaveBoat, saveGame, loadGame, regionOf, isleOpen };
   if (params.get('test')) {
     const out = [];
     const probe = (x, z) => { const p = { x, z }; collide(p, 0.9); return p; };
@@ -765,9 +1103,11 @@
     startGame();
     out.push('opening-dismissed:' + (getComputedStyle($('opening')).display === 'none'));
     out.push('logo-persistent:' + !!document.getElementById('title'));
-    out.push('river-blocked-before:' + (Math.abs(probe(valley.riverX(-42), -42).x - valley.riverX(-42)) > 3));
-    out.push('lake-blocked-before:' + (Math.hypot(probe(-19, -30).x + 19, probe(-19, -30).z + 30) > 5));
-    out.push('bridge-open:' + (Math.abs(probe(valley.riverX(-6), -6).x - valley.riverX(-6)) < 0.01));
+    out.push('sea-blocked-walking:' + (Math.hypot(probe(2, -30).x - 2, probe(2, -30).z + 30) > 3));
+    out.push('islands:' + valley.islands.length + ':' + valley.islands.map(i => i.id).join(','));
+    out.push('fog-grey-before:' + (!isleOpen('autumn') && isleOpen('hearth')));
+    out.push('lake-blocked-before:' + (Math.hypot(probe(-58, -48).x + 58, probe(-58, -48).z + 48) > 3));
+    out.push('pier-walkable:' + (Math.hypot(probe(11, -16).x - 11, probe(11, -16).z + 16) < 0.01));
     out.push('hero-scale:' + hero.scale.x.toFixed(2));
     // NPC dialog actually appears (Esa bug)
     state.dialogQueue = [];
@@ -779,6 +1119,16 @@
     out.push('map-open:' + (state.mapOpen && getComputedStyle($('fullmap')).display !== 'none'));
     toggleMap(false);
     out.push('map-closed:' + !state.mapOpen);
+    // journal menu: locked quests show ??
+    toggleMenu(true);
+    out.push('menu-open:' + (state.menuOpen && $('menuBody').textContent.includes('??')));
+    state.menuTab = 'settings'; renderMenu();
+    out.push('menu-settings:' + !!$('setMusic'));
+    state.menuTab = 'quests'; toggleMenu(false);
+    out.push('menu-closed:' + !state.menuOpen);
+    out.push('music-regions:' + ['spring', 'summer', 'autumn', 'winter'].map(sn => {
+      const isl = valley.islands.find(i => i.id === sn); return regionOf(isl.x, isl.z);
+    }).join(','));
     const z0 = state.zoom;
     dispatchEvent(new WheelEvent('wheel', { deltaY: 120 }));
     out.push('zoom-out:' + (state.zoom > z0));
@@ -788,6 +1138,19 @@
     hero.position.set(stag.position.x + 2, 0, stag.position.z);
     toggleRide();
     out.push('riding:' + state.riding);
+    out.push('seated-visible:' + hp.seated.visible);
+    toggleRide();
+    out.push('dismounted:' + (!state.riding && !hp.seated.visible));
+    // boat: board at Hearthvale dock, sail to autumn dock, Rowan waits ashore
+    hero.position.set(6, 0, -16); valley.boat.position.set(15, -0.9, -16);
+    boardBoat();
+    out.push('boating:' + state.boating);
+    valley.boat.position.set(12, -0.9, -40); hero.position.set(12, 0, -40);
+    const bp = { x: 30, z: -52 }; collideBoat(bp);
+    out.push('boat-land-blocked:' + (Math.hypot(bp.x - 30, bp.z + 52) > 1));
+    leaveBoat();
+    out.push('ashore-autumn:' + (!state.boating && Math.hypot(hero.position.x - 20, hero.position.z + 44) < 1));
+    out.push('rowan-waits-seberang:' + (Math.hypot(stag.position.x - hero.position.x, stag.position.z - hero.position.z) < 9));
     // memory pickup
     const mem = pickups.find(pk => pk.kind === 'memory');
     hero.position.set(mem.x, 0, mem.z); state.dialogQueue = []; interact();
@@ -824,12 +1187,15 @@
         clearInterval(iv);
         out.push('seasons-done:' + state.seasonsDone);
         out.push('routes:' + ['leafBridge', 'icePath', 'plantBridge', 'ford'].map(r => unlocked[r]).join(','));
-        out.push('river-crossing-after:' + (Math.abs(probe(valley.riverX(-42), -42).x - valley.riverX(-42)) < 0.01));
-        out.push('lake-walkable-after:' + (Math.hypot(probe(-19, -30).x + 19, probe(-19, -30).z + 30) < 0.01));
+        out.push('leaf-bridge-after:' + (Math.hypot(probe(-2, -60).x + 2, probe(-2, -60).z + 60) < 0.01));
+        out.push('fog-colour-after:' + (isleOpen('autumn') && isleOpen('spring')));
+        out.push('lake-walkable-after:' + (Math.hypot(probe(-58, -48).x + 58, probe(-58, -48).z + 48) < 0.01));
         out.push('house-collision:' + (Math.hypot(probe(-26, 6).x + 26, probe(-26, 6).z - 6) > 2));
         state.dialogQueue = []; $('dialog').style.display = 'none';
         hero.position.set(-16, 0, 3); interact();
         out.push('ending:' + (state.won && getComputedStyle($('ending')).display !== 'none'));
+        saveGame();
+        out.push('save-load:' + loadGame());
         out.push('heart-bloom:' + valley.heartBloom.visible);
         const div = document.createElement('div');
         div.id = 'testout'; div.textContent = 'TESTOUT ' + out.join(' | ');
