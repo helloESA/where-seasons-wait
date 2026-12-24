@@ -1,61 +1,62 @@
 # WHERE SEASONS WAIT
 
-[![Bounty badge](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
-![Rank badge](https://make.fun/badge/best-open-world-game-20261224-0000/helloESA/where-seasons-wait/rank.svg)
-![Reward badge](https://make.fun/badge/best-open-world-game-20261224-0000/helloESA/where-seasons-wait/reward.svg)
+[![make.fun bounty](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/helloESA/where-seasons-wait/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/helloESA/where-seasons-wait/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
-**The seasons traded places. Carry each one home.**
+Bounty: [Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
-WHERE SEASONS WAIT is an open-world exploration game built for
-[Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000)
-on make.fun. Eira, last Keeper of the Seasons, returns to a valley of
-isles after years away and finds spring, summer, autumn and winter
-living on the wrong land. There is no combat here. The work is
-crossing water, reading a fogged map, listening to islanders, and
-bringing every season back to the shore where it belongs. Each return
-changes what the land can do and opens a route that was closed before.
-One full journey takes about ten minutes.
+## The game
 
-What is in the valley:
+Eira, the last Keeper of Seasons, returns to a valley of four isles
+where the seasons have traded places. Autumn snow lies on the orchard,
+winter leaves choke the lake, and the Seedglass at her back is fading.
 
-- Four season isles around Hearthvale, the home isle: a spring meadow,
-  golden summer fields, an autumn orchard and a winter shore, each
-  with its own weather, music and landmark statue.
-- A full-screen isle map that starts grey. An isle takes colour on
-  the map only once its season has come home; locked places stay "??".
-- Rowan, a great stag Eira can ride on land. He swims the channels on
-  his own and waits on the far shore, and a whistle calls him back.
-- A boat for sailing between docks when the water is the only road.
-- Four story chapters in order — Autumn, Winter, Spring, Summer —
-  plus four islander side quests, ten collectible Memories, lore
-  entries and a journal menu that tracks all of it.
-- Music synthesised locally for every region: kalimba, flute, strings,
-  wooden percussion and wind bells, rearranged per isle.
-- Third-person Three.js 3D with the library vendored in the repo.
-  Static files only, no build step, no network requests, works offline.
+Carry each season home to its own isle. Every return opens a route
+that was closed before: a bridge of falling leaves, a road of lake
+ice, a vine crossing, a ford of warm sun-stones. The grey isles on
+the map take their colours back one by one.
 
-Controls:
+There is no combat here. The journey is walking, riding, sailing,
+listening, and remembering.
 
-- WASD — move on foot, ride Rowan, or sail the boat
-- Shift — run or sail faster; Space — jump
-- E — ride Rowan or board the boat
-- F — return a season, talk to an islander, collect an item
-- C — whistle for Rowan
-- M or Tab — full isle map; Q — journal with the quest list
-- H — photo mode; N — mute; Esc or P — pause
-- Mouse drag — camera; mouse wheel — zoom
+## What you will find
 
-Status: complete and playable from the opening to the ending back home
-in Hearthvale, with the heart-tree in bloom. Progress saves locally,
-so a journey can be left and resumed.
+- Four season isles around Hearthvale, each with its own terrain,
+  weather, music, tower, and giant guardian statue.
+- Rowan the stag, who carries Eira on land and swims the crossings
+  himself to wait on the far shore.
+- A small boat for the water between isles, and docks on every shore.
+- A full isle map (M or Tab) that starts grey and fills with colour
+  as each season comes home, with your position always marked.
+- A keeper's journal (Q): quests, memories, lore, controls, settings,
+  and saving. Quests you have not reached yet stay hidden as ??.
+- Four story chapters, four islanders who need help, and ten memories
+  of the valley to find along the roads.
+- Regional music written for each isle, from kalimba and flute in
+  spring to a single quiet bell in winter.
 
-## Play it
+## Controls
 
-Open `game/index.html` in a desktop browser, or serve this folder:
+- WASD move, Shift run, Space jump
+- Mouse drag camera, wheel or + / - zoom
+- E ride Rowan or board the boat, F talk, take, and return seasons
+- M or Tab isle map, Q journal, H photo mode, N mute, Esc or P pause
+- C whistle for Rowan when he has wandered off
 
-```sh
-python3 -m http.server 8080
-```
+## Running it
 
-Then visit http://localhost:8080/game/ — everything under `game/` is
-plain static files.
+The game is plain static files under `game/`, built on a vendored
+copy of Three.js. It runs offline in a desktop browser with keyboard
+and mouse, and makes no network requests. Open `game/index.html`
+through any static file server, or play the public demo linked from
+the repository page.
+
+Progress saves automatically in the browser. A full journey home
+takes about ten minutes; the side quests and memories are there for
+anyone who wants to stay in the valley a little longer.
+
+## A note on the ending
+
+A home is not something we keep frozen. It is something we care
+for, as it changes. Every season has a place. Every home remembers.
