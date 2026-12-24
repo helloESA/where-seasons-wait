@@ -82,3 +82,6 @@ Esa akan membuat walkthrough buat penilaian; tampung dulu.
 
 - Peta bisa diakses kapan saja, menampilkan lokasi terkini pemain.
 - HUD diperkaya tapi tidak menghalangi tampilan utama.
+
+## Cek rasa main revisi pulau 16:27 WIB
+Esa tamat sekitar 10 menit, seru sekelas game simple.
