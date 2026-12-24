@@ -1,16 +1,18 @@
-// WHERE SEASONS WAIT hands itself in here.
+// Hand-in for WHERE SEASONS WAIT.
 //
-// The playable game is the static site under game/: four season isles
-// around Hearthvale, a keeper, a stag, a boat, and a map that fills
-// with colour as each season comes home. It runs offline in a desktop
-// browser; Three.js is vendored locally and nothing calls the network.
+// The game itself is the static site in game/: four season isles
+// around Hearthvale, Eira the keeper, Rowan the stag, a little
+// boat, and a valley map that regains its colours as the seasons
+// come home. It plays offline in a desktop browser; Three.js is
+// vendored in the tree and the game never touches the network.
 //
-// This program copies game/ and screenshots/ to the output directory
-// and writes dossier.json beside them, which is the summary the judge
-// reads: the screenshots first, then an outline of the source.
+// This entry point does the handing in. It copies game/ and
+// screenshots/ into the output directory and writes dossier.json
+// next to them — the summary the judge reads, screenshots first,
+// then an outline of the source.
 //
-// Run it the way the grader does, with MAKEFUN_OUTPUT_DIR standing in
-// for /output outside the grader container:
+// Local run, the way the grader runs it, with MAKEFUN_OUTPUT_DIR
+// standing in for /output outside the grader container:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -18,20 +20,20 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
-const output = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const here = fileURLToPath(new URL('.', import.meta.url));
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-mkdirSync(output, { recursive: true });
-cpSync(join(root, 'game'), join(output, 'game'), { recursive: true });
+mkdirSync(outDir, { recursive: true });
+cpSync(join(here, 'game'), join(outDir, 'game'), { recursive: true });
 
-const shots = join(root, 'screenshots');
-if (existsSync(shots)) {
-  cpSync(shots, join(output, 'screenshots'), { recursive: true });
+const shotsDir = join(here, 'screenshots');
+if (existsSync(shotsDir)) {
+  cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
 }
 
-// The caps mirror the scorer: at most four screenshots of 256 KiB,
-// a game tree under 993 entries and 48 MiB, paths under 1000 bytes,
-// and a dossier text budget of 160 KiB.
+// Caps mirror the scorer: four screenshots of 256 KiB at most, a
+// game tree under 993 entries and 48 MiB, paths under 1000 bytes,
+// and 160 KiB of dossier text.
 const caps: DossierCaps = {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
@@ -40,6 +42,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-writeFileSync(join(output, 'dossier.json'), buildDossier(output, caps));
-// One line for the log, so a local run says plainly that it finished.
-console.log('WHERE SEASONS WAIT: game, screenshots, and dossier handed in.');
+writeFileSync(join(outDir, 'dossier.json'), buildDossier(outDir, caps));
+// Say so in the log, plainly, when the hand-in is done: the game
+// tree, the screenshots, and the dossier are all in the output.
+console.log('WHERE SEASONS WAIT: handed in — game, screenshots, dossier.');

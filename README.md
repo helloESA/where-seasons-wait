@@ -6,57 +6,67 @@
 
 Bounty: [Make the best open world game](https://make.fun/bounty/best-open-world-game-20261224-0000)
 
-## The game
+## Four isles, seasons out of place
 
-Eira, the last Keeper of Seasons, returns to a valley of four isles
-where the seasons have traded places. Autumn snow lies on the orchard,
-winter leaves choke the lake, and the Seedglass at her back is fading.
+Eira is the last Keeper of Seasons, and she has come home to a
+valley where the year has come unstuck. Snow sits on the autumn
+orchard. Fallen leaves choke the summer lake. The Seedglass she
+carries is losing its light, and the isles have gone grey.
 
-Carry each season home to its own isle. Every return opens a route
-that was closed before: a bridge of falling leaves, a road of lake
-ice, a vine crossing, a ford of warm sun-stones. The grey isles on
-the map take their colours back one by one.
+Your work is simple to say and slow to do: carry every season back
+to the isle it belongs to. Each homecoming mends something and
+opens a road that was shut — leaves knitting into a bridge, lake
+water freezing into a path, vines reaching across a gap, warm
+stones rising in a cold ford. Watch the map as you go: grey isles
+take their colours back, one by one.
 
-There is no combat here. The journey is walking, riding, sailing,
-listening, and remembering.
+Nobody fights in this valley. You walk, you ride, you sail, you
+listen to people, and you remember things the valley forgot.
 
-## What you will find
+## In the valley
 
-- Four season isles around Hearthvale, each with its own terrain,
-  weather, music, tower, and giant guardian statue.
-- Rowan the stag, who carries Eira on land and swims the crossings
-  himself to wait on the far shore.
-- A small boat for the water between isles, and docks on every shore.
-- A full isle map (M or Tab) that starts grey and fills with colour
-  as each season comes home, with your position always marked.
-- A keeper's journal (Q): quests, memories, lore, controls, settings,
-  and saving. Quests you have not reached yet stay hidden as ??.
-- Four story chapters, four islanders who need help, and ten memories
-  of the valley to find along the roads.
-- Regional music written for each isle, from kalimba and flute in
-  spring to a single quiet bell in winter.
+- Four season isles ring Hearthvale, the home village. Each has
+  its own ground, weather, music, watchtower, and a guardian
+  statue tall enough to navigate by.
+- Rowan, Eira's stag. He carries her on land, and at the crossings
+  he swims over on his own and waits on the far shore.
+- A small boat and a dock on every shore for the water between.
+- The isle map (M or Tab): the whole valley on one page, grey
+  where you have not been, coloured where a season has come home,
+  with your own position always marked.
+- The keeper's journal (Q): quests, memories, lore, controls,
+  settings, and saving. Quests still ahead of you are listed only
+  as ??, so the journal never spoils the road.
+- Four chapters of story, four islanders with small troubles, and
+  ten memories of the valley hidden along the way.
+- Music written per isle, from spring kalimba and flute down to
+  one quiet bell in the winter dark.
 
 ## Controls
 
-- WASD move, Shift run, Space jump
-- Mouse drag camera, wheel or + / - zoom
-- E ride Rowan or board the boat, F talk, take, and return seasons
-- M or Tab isle map, Q journal, H photo mode, N mute, Esc or P pause
-- C whistle for Rowan when he has wandered off
+- WASD to move, Shift to run, Space to jump
+- Drag the mouse for the camera; wheel or + / - to zoom
+- E to ride Rowan or step aboard the boat
+- F to talk, to take, and to give a season back
+- M or Tab for the map, Q for the journal
+- H photo mode, N mute, Esc or P pause
+- C whistles Rowan back when he wanders
 
-## Running it
+## Running the game
 
-The game is plain static files under `game/`, built on a vendored
-copy of Three.js. It runs offline in a desktop browser with keyboard
-and mouse, and makes no network requests. Open `game/index.html`
-through any static file server, or play the public demo linked from
-the repository page.
+Everything playable is static files under `game/`, drawn with a
+vendored copy of Three.js. No network requests, no build step:
+serve the folder with any static file server and open it in a
+desktop browser with keyboard and mouse. There is also a public
+demo, linked from the repository page.
 
-Progress saves automatically in the browser. A full journey home
-takes about ten minutes; the side quests and memories are there for
-anyone who wants to stay in the valley a little longer.
+Progress saves itself in the browser. The journey home takes
+about ten minutes — that is a measured playthrough, not a guess —
+and the side quests and memories are for anyone who wants to
+stay in the valley a little longer.
 
-## A note on the ending
+## The last word
 
-A home is not something we keep frozen. It is something we care
-for, as it changes. Every season has a place. Every home remembers.
+A home is not a thing we keep frozen. It is a thing we care for
+while it changes. Every season has its place. Every home
+remembers.
