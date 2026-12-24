@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHERE SEASONS WAIT</title>
+<style>
+@font-face{font-family:Fredoka;src:url(fonts/Fredoka.ttf)}
+@font-face{font-family:Nunito;src:url(fonts/Nunito.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#1b2440;font-family:Nunito,sans-serif}
+#scene{position:absolute;inset:0}
+canvas.webgl{display:block}
+.panel{background:linear-gradient(160deg,rgba(24,30,58,.88),rgba(38,32,64,.86));border:2px solid rgba(216,164,90,.85);border-radius:14px;box-shadow:0 4px 18px rgba(10,10,30,.45),inset 0 1px 0 rgba(255,230,180,.35);color:#f6ecd8}
+#minimapWrap{position:absolute;top:12px;left:12px;width:118px;padding:6px 6px 4px;text-align:center}
+#minimap{width:104px;height:104px;border-radius:50%;border:2px solid rgba(216,164,90,.9);display:block;margin:0 auto}
+#minimapWrap .cap{font-family:Fredoka;font-size:10px;letter-spacing:1.5px;color:#e8cf9e;margin-top:3px}
+#compass{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:5px 18px;font-family:Fredoka;font-size:13px;letter-spacing:6px;color:#e8cf9e;white-space:nowrap}
+#compass b{color:#fff;font-size:15px}
+#task{position:absolute;top:12px;right:12px;width:238px;padding:10px 13px 9px}
+#task .kicker{font-family:Fredoka;font-size:10px;letter-spacing:2.5px;color:#f0b35e}
+#task h1{font-family:Fredoka;font-size:17px;line-height:1.15;color:#fff;margin:2px 0 3px;font-weight:600}
+#task p{font-size:12px;line-height:1.35;color:#e9dcbf}
+#task .dist{margin-top:6px;display:inline-block;background:rgba(240,179,94,.18);border:1px solid rgba(240,179,94,.7);border-radius:999px;padding:2px 10px;font-family:Fredoka;font-size:12px;color:#ffd98f}
+#title{position:absolute;left:14px;bottom:52px;color:#fff;text-shadow:0 2px 10px rgba(20,16,50,.8);pointer-events:none}
+#title .name{font-family:Fredoka;font-size:30px;letter-spacing:1px;line-height:1}
+#title .sub{font-size:12.5px;color:#ffe9bd;margin-top:3px;font-weight:700}
+#controls{position:absolute;left:12px;bottom:12px;padding:6px 13px;font-size:12px;font-weight:700;color:#f0e2c4}
+#controls b{color:#ffd98f;font-family:Fredoka;letter-spacing:.5px}
+#seasons{position:absolute;right:12px;bottom:12px;padding:8px 12px 7px;text-align:center}
+#seasons .row{display:flex;gap:9px}
+.season{width:26px;height:26px;transform:rotate(45deg);border-radius:6px;border:2px solid rgba(255,240,210,.75);opacity:.45}
+.season.lit{opacity:1;box-shadow:0 0 12px rgba(255,210,130,.9)}
+#seasons .cap{font-family:Fredoka;font-size:9.5px;letter-spacing:1.6px;color:#e8cf9e;margin-top:7px}
+#mock{position:absolute;right:14px;bottom:96px;font-family:Fredoka;font-size:10px;letter-spacing:2px;color:rgba(255,244,220,.85);text-shadow:0 1px 6px rgba(20,16,50,.9)}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="minimapWrap" class="panel"><canvas id="minimap" width="208" height="208"></canvas><div class="cap">VALLEY MAP</div></div>
+<div id="compass" class="panel">W&nbsp;&nbsp;NW&nbsp;&nbsp;<b>N</b>&nbsp;&nbsp;NE&nbsp;&nbsp;E</div>
+<div id="task" class="panel">
+  <div class="kicker">◆ SEASON TASK 1 OF 4</div>
+  <h1>Return Autumn to the Orchard</h1>
+  <p>The orchard tower holds Winter by mistake. Carry Autumn home and the river road opens.</p>
+  <span class="dist">➤ Follow the light route · 142 m</span>
+</div>
+<div id="title"><div class="name">WHERE SEASONS WAIT</div><div class="sub">4 seasons swapped · 4 biomes · 1 valley</div></div>
+<div id="controls" class="panel"><b>WASD</b> move &nbsp;·&nbsp; <b>Mouse</b> camera &nbsp;·&nbsp; <b>Shift</b> run &nbsp;·&nbsp; <b>E</b> ride the stag</div>
+<div id="mock">MOCKUP — VISUAL GATE</div>
+<div id="seasons" class="panel"><div class="row">
+  <div class="season lit" style="background:#7ec850"></div>
+  <div class="season" style="background:#f2b13c"></div>
+  <div class="season lit" style="background:#e06a2c"></div>
+  <div class="season" style="background:#bcd9ea"></div>
+</div><div class="cap">SEASONS CARRIED</div></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/valley.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
