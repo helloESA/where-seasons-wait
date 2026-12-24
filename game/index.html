@@ -52,9 +52,9 @@ canvas.webgl{display:block}
 #opening .start{margin-top:16px;display:inline-block;font-family:Fredoka;font-size:15px;color:#2c2440;background:linear-gradient(180deg,#ffd98f,#f0b35e);border-radius:999px;padding:8px 26px;cursor:pointer;border:2px solid #fff2d8}
 #opening .keys{margin-top:12px;font-size:11.5px;color:#e9dcbf}
 #fullmap{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(16,20,44,.78)}
-#fullmap .card{padding:14px 18px 10px;text-align:center}
+#fullmap .card{padding:14px 18px 10px;text-align:center;width:min(96vw,1100px);height:min(94vh,760px);display:flex;flex-direction:column;align-items:center}
 #fullmap h2{font-family:Fredoka;color:#fff;letter-spacing:2px;font-size:20px;margin-bottom:8px}
-#fullmapCanvas{border:2px solid rgba(216,164,90,.9);border-radius:12px;display:block}
+#fullmapCanvas{border:2px solid rgba(216,164,90,.9);border-radius:12px;display:block;width:100%;flex:1;min-height:0}
 #fullmap .hint{font-size:11.5px;color:#e9dcbf;margin-top:7px}
 #memories{position:absolute;left:10px;bottom:10px;padding:6px 11px;font-family:Fredoka;font-size:11px;color:#e8cf9e;letter-spacing:1px}
 #dialog .who{font-family:Fredoka;color:#ffd98f;font-size:12px;letter-spacing:1.5px;margin-bottom:3px}
@@ -85,16 +85,16 @@ body.photo #minimapWrap,body.photo #compass,body.photo #task,body.photo #toast,b
 </head>
 <body>
 <div id="scene"></div>
-<div id="minimapWrap" class="panel"><canvas id="minimap" width="160" height="160"></canvas><div class="cap">ISLE MAP</div></div>
+<div id="minimapWrap" class="panel" title="Open the full isle map (M)" style="cursor:pointer"><canvas id="minimap" width="160" height="160"></canvas><div class="cap">ISLE MAP</div></div>
 <div id="compass" class="panel">W&nbsp;&nbsp;NW&nbsp;&nbsp;<b>N</b>&nbsp;&nbsp;NE&nbsp;&nbsp;E</div>
-<div id="task" class="panel">
+<div id="task" class="panel" title="Open the quest journal (Q)" style="cursor:pointer">
   <div class="kicker" id="taskKicker">◆ SEASON TASK 1 OF 4</div>
   <h1 id="taskTitle">Return Autumn to the Orchard</h1>
   <p id="taskBody">The orchard tower holds Winter by mistake. Carry Autumn home.</p>
   <span class="dist" id="taskDist">➤ Follow the light route</span>
 </div>
 <div id="toast" class="panel"><b>WASD</b> move · <b>Shift</b> run · <b>E</b> ride Rowan · <b>F</b> talk / take / return · <b>Wheel</b> zoom · <b>M</b> map · <b>Mouse</b> camera</div>
-<div id="memories" class="panel">✦ MEMORIES <span id="memCount">0/10</span></div>
+<div id="memories" class="panel" title="Open Memories in the journal" style="cursor:pointer">✦ MEMORIES <span id="memCount">0/10</span></div>
 <div id="region" class="panel">⌂ HEARTHVALE</div>
 <div id="opening"><div class="card panel">
   <div class="logo">WHERE<br>SEASONS WAIT</div>

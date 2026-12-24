@@ -445,9 +445,9 @@
     const k = e.key.toLowerCase();
     keys[k] = true; audio();
     if (!state.started) { if (k === 'enter' || k === ' ') startGame(); return; }
-    if (k === 'tab') { e.preventDefault(); toggleMap(); return; }
-    if (k === 'm') { toggleMap(); return; }
-    if (k === 'q') { toggleMenu(); return; }
+    if (e.code === 'Tab' || k === 'tab') { e.preventDefault(); toggleMap(); return; }
+    if (e.code === 'KeyM' || k === 'm') { toggleMap(); return; }
+    if (e.code === 'KeyQ' || k === 'q') { toggleMenu(); return; }
     if (k === 'h') { state.photo = !state.photo; document.body.classList.toggle('photo', state.photo); return; }
     if (k === 'c') { callRowan(); return; }
     if (k === 'escape' && state.menuOpen) { toggleMenu(false); return; }
@@ -737,11 +737,15 @@
     if (bl) bl.addEventListener('click', () => { $('saveMsg').textContent = loadGame() ? 'Journey continued.' : 'No saved journey yet.'; renderMenu(); });
     if (bn) bn.addEventListener('click', () => { try { localStorage.removeItem(SAVE_KEY); } catch (e) {} location.reload(); });
   }
-  function toggleMenu(force) {
+  function toggleMenu(force, tab) {
     state.menuOpen = force !== undefined ? force : !state.menuOpen;
+    if (state.menuOpen) state.menuTab = tab || 'quests';
     $('menu').style.display = state.menuOpen ? 'flex' : 'none';
     if (state.menuOpen) renderMenu();
   }
+  $('minimapWrap').addEventListener('click', () => { if (state.started) toggleMap(true); });
+  $('task').addEventListener('click', () => { if (state.started) toggleMenu(true, 'quests'); });
+  $('memories').addEventListener('click', () => { if (state.started) toggleMenu(true, 'memories'); });
 
   // ---- minimap + compass
   const mm = $('minimap').getContext('2d');
@@ -798,13 +802,18 @@
     if (state.mapOpen) drawFullMap();
   }
   function drawFullMap() {
-    const c = $('fullmapCanvas').getContext('2d'), W = 620, H = 398;
-    const X = x => W / 2 + x * 1.88, Y = z => H / 2 + (z + 14) * 1.48;
+    const cv = $('fullmapCanvas');
+    const rect = cv.getBoundingClientRect();
+    cv.width = Math.max(620, Math.round(rect.width));
+    cv.height = Math.max(398, Math.round(rect.height));
+    const c = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const kx = W / 620 * 1.88, ky = H / 398 * 1.48;
+    const X = x => W / 2 + x * kx, Y = z => H / 2 + (z + 14) * ky;
     c.clearRect(0, 0, W, H);
     c.fillStyle = '#2e7ab8'; c.fillRect(0, 0, W, H);
     c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 2;
     for (let i = 0; i < 9; i++) { c.beginPath(); c.arc(W / 2, H / 2, 40 + i * 34, 0, 7); c.stroke(); }
-    for (const isl of valley.islands) drawIsleShape(c, isl, X, Y, 1.88, 1.48);
+    for (const isl of valley.islands) drawIsleShape(c, isl, X, Y, kx, ky);
     c.textAlign = 'center';
     for (const isl of valley.islands) {
       c.font = 'bold 14px Fredoka';
@@ -907,6 +916,11 @@
       yaw = 0.85; pitch = 0.34; camDist = 27; state.phase = 'tower'; setTaskCard();
       startExchange('autumn'); state.exchanging.t = 1.4;
       showDialog('Fenna', ['Autumn is coming home, Keeper. The orchard remembers you.']); clearTimeout(nextDialog._t);
+    }
+    if (shot === 'quests') { // journal open on the quest list
+      ['autumn'].forEach(sn => { state.restored[sn] = true; valley.overlays[sn].visible = false; });
+      state.task = 1; setCarried('winter'); refreshGems(); setTaskCard();
+      toggleMenu(true, 'quests');
     }
     if (shot === 'seated') { // close side proof of the seated pose
       stag.position.set(30, 0, -44); stag.rotation.y = 0.15; stag.scale.setScalar(1.15);
@@ -1126,6 +1140,13 @@
     out.push('menu-settings:' + !!$('setMusic'));
     state.menuTab = 'quests'; toggleMenu(false);
     out.push('menu-closed:' + !state.menuOpen);
+    dispatchEvent(new KeyboardEvent('keydown', { key: 'm', code: 'KeyM' }));
+    out.push('key-m-opens-map:' + (state.mapOpen && getComputedStyle($('fullmap')).display !== 'none'));
+    dispatchEvent(new KeyboardEvent('keydown', { key: 'm', code: 'KeyM' }));
+    dispatchEvent(new KeyboardEvent('keydown', { key: 'q', code: 'KeyQ' }));
+    out.push('key-q-opens-quests:' + (state.menuOpen && state.menuTab === 'quests' &&
+      $('menuBody').textContent.includes('MAIN STORY') && $('menuBody').textContent.includes('VOICES OF THE ISLES')));
+    toggleMenu(false);
     out.push('music-regions:' + ['spring', 'summer', 'autumn', 'winter'].map(sn => {
       const isl = valley.islands.find(i => i.id === sn); return regionOf(isl.x, isl.z);
     }).join(','));
