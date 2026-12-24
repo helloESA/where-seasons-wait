@@ -43,6 +43,26 @@ canvas.webgl{display:block}
 #pause h2{font-family:Fredoka;font-size:24px;color:#fff;letter-spacing:2px;margin-bottom:10px}
 #pause p{font-size:13px;line-height:1.7;color:#e9dcbf}
 #pause b{color:#ffd98f;font-family:Fredoka}
+#opening{position:absolute;inset:0;z-index:9;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(20,24,54,.55),rgba(20,24,54,.86) 78%)}
+#opening .card{text-align:center;max-width:560px;padding:26px 38px 22px;margin:16px}
+#opening .logo{font-family:Fredoka;font-size:44px;letter-spacing:2px;color:#fff;line-height:1.05;text-shadow:0 3px 18px rgba(20,16,50,.9)}
+#opening .tag{font-size:13px;color:#ffd98f;font-weight:700;margin:6px 0 14px}
+#opening .story{font-size:14px;line-height:1.55;color:#f6ecd8}
+#opening .story b{color:#ffd98f}
+#opening .start{margin-top:16px;display:inline-block;font-family:Fredoka;font-size:15px;color:#2c2440;background:linear-gradient(180deg,#ffd98f,#f0b35e);border-radius:999px;padding:8px 26px;cursor:pointer;border:2px solid #fff2d8}
+#opening .keys{margin-top:12px;font-size:11.5px;color:#e9dcbf}
+#fullmap{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(16,20,44,.78)}
+#fullmap .card{padding:14px 18px 10px;text-align:center}
+#fullmap h2{font-family:Fredoka;color:#fff;letter-spacing:2px;font-size:20px;margin-bottom:8px}
+#fullmapCanvas{border:2px solid rgba(216,164,90,.9);border-radius:12px;display:block}
+#fullmap .hint{font-size:11.5px;color:#e9dcbf;margin-top:7px}
+#memories{position:absolute;left:10px;bottom:10px;padding:6px 11px;font-family:Fredoka;font-size:11px;color:#e8cf9e;letter-spacing:1px}
+#dialog .who{font-family:Fredoka;color:#ffd98f;font-size:12px;letter-spacing:1.5px;margin-bottom:3px}
+#ending{position:absolute;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(20,24,54,.18),rgba(20,24,54,.66) 80%)}
+#ending .card{text-align:center;max-width:540px;padding:24px 36px;margin:16px}
+#ending .logo{font-family:Fredoka;font-size:34px;letter-spacing:2px;color:#fff}
+#ending .story{font-size:14px;line-height:1.55;color:#f6ecd8;margin-top:10px}
+#ending .tag{font-size:13px;color:#ffd98f;font-style:italic;margin-top:12px}
 </style>
 </head>
 <body>
@@ -55,8 +75,28 @@ canvas.webgl{display:block}
   <p id="taskBody">The orchard tower holds Winter by mistake. Carry Autumn home.</p>
   <span class="dist" id="taskDist">➤ Follow the light route</span>
 </div>
-<div id="toast" class="panel"><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>E</b> ride stag · <b>F</b> return season · <b>Mouse</b> camera</div>
-<div id="title"><div class="name">WHERE SEASONS WAIT</div><div class="sub">Swap seasons across 4 biomes to open routes</div></div>
+<div id="toast" class="panel"><b>WASD</b> move · <b>Shift</b> run · <b>E</b> ride Rowan · <b>F</b> talk / take / return · <b>Wheel</b> zoom · <b>M</b> map · <b>Mouse</b> camera</div>
+<div id="memories" class="panel">✦ MEMORIES <span id="memCount">0/10</span></div>
+<div id="opening"><div class="card panel">
+  <div class="logo">WHERE<br>SEASONS WAIT</div>
+  <div class="tag">Swap seasons across 4 biomes to open routes</div>
+  <div class="story">The valley once knew the rhythm of four seasons.<br>
+  Then one promise was broken, and the seasons lost their way.<br>
+  Years passed. The bells fell silent. The old paths disappeared.<br>
+  Now, the last Keeper has returned.<br>
+  With a fading Seedglass and a stag that remembers,<br>
+  she must bring the seasons home.<br>
+  <b>Every season has a place. Every home remembers.</b></div>
+  <div class="start" id="startBtn">▶ Begin the journey</div>
+  <div class="keys"><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump · <b>E</b> ride Rowan · <b>F</b> talk / take / return a season<br><b>Mouse drag</b> camera · <b>Wheel</b> zoom · <b>M / Tab</b> valley map · <b>N</b> mute · <b>Esc</b> pause</div>
+</div></div>
+<div id="fullmap"><div class="card panel"><h2>HEARTHVALE VALLEY</h2><canvas id="fullmapCanvas" width="620" height="430"></canvas><div class="hint"><b>M / Tab / Esc</b> close · ★ main task · ● tower · ◆ quest · ✦ memory · ▲ you</div></div></div>
+<div id="ending"><div class="card panel">
+  <div class="logo">WHERE SEASONS WAIT</div>
+  <div class="story" id="endingText">The seasons have found their homes.<br>The valley remembers its rhythm.<br>And the Keeper has finally found hers.</div>
+  <div class="tag">Some journeys are not about finding a new home, but learning to return.</div>
+  <div class="start" id="endingBtn" style="margin-top:16px;display:inline-block;font-family:Fredoka;font-size:15px;color:#2c2440;background:linear-gradient(180deg,#ffd98f,#f0b35e);border-radius:999px;padding:8px 26px;cursor:pointer;border:2px solid #fff2d8">Keep exploring</div>
+</div></div>
 <div id="seasons" class="panel"><div class="row">
   <div class="season" id="gem-spring" style="background:#7ec850"></div>
   <div class="season" id="gem-summer" style="background:#f2b13c"></div>
@@ -69,8 +109,9 @@ canvas.webgl{display:block}
 <div id="pause"><div class="card panel">
   <h2>PAUSED</h2>
   <p><b>WASD</b> move · <b>Shift</b> run · <b>Space</b> jump<br>
-  <b>E</b> ride / leave the stag · <b>F</b> return a season / talk<br>
-  <b>Mouse drag</b> camera · <b>M</b> mute · <b>Esc</b> resume</p>
+  <b>E</b> ride / leave Rowan · <b>F</b> talk / take / return a season<br>
+  <b>Mouse drag</b> camera · <b>Wheel / + −</b> zoom · <b>M / Tab</b> map<br>
+  <b>N</b> mute · <b>Esc</b> resume</p>
   <p style="margin-top:8px">Four seasons were swapped. Carry each one home —<br>every return opens a new route.</p>
 </div></div>
 <script src="vendor/three.min.js"></script>

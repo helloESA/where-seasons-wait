@@ -1,11 +1,11 @@
 # WHERE SEASONS WAIT — Dossier Juri (Versi Revisi, Build Bisa Dimainkan)
 
-Tanggal: 24 Desember 2026
-Status: build revisi selesai, menunggu cek rasa main + ACC pembuat sebelum packaging/submit
+Tanggal: 24 Desember 2026 (revisi besar sore)
+Status: build revisi besar selesai, menunggu cek rasa main ulang + ACC pembuat sebelum packaging/submit
 
 ## Tautan
 - Demo main: https://helloesa.github.io/where-seasons-wait/game/
-- Repo: https://github.com/helloESA/where-seasons-wait (commit build `f9e56f6`)
+- Repo: https://github.com/helloESA/where-seasons-wait
 - Bounty: https://make.fun/bounty/best-open-world-game-20261224-0000
 - Screenshot 768×480 dari build asli:
   - 01 World: https://raw.githubusercontent.com/helloESA/where-seasons-wait/main/screenshots/01-world.png
@@ -82,3 +82,24 @@ rumah. Nol request eksternal, statis offline, Three.js vendored lokal.
 4. Mekanik tukar-musim: sudah terbukti mengubah fungsi dunia, atau masih dekorasi?
 5. Tiga perbaikan prioritas sebelum submit, urut dampak.
 6. Satu masalah yang belum disadari pembuatnya.
+
+
+## Revisi besar 24 Des sore (cek rasa main Esa + naskah AURA + misi Koruu)
+- Lore Seedglass, opening berlogo (logo hanya di opening), nama Eira / Rowan /
+  Hearthvale / Bloomwatch / Sunspire / Goldroot / Frostbell.
+- Misi utama empat babak: cari item cerita (Old Orchard Bell, Frostbell Chime,
+  First Bloom Seed, Sunseed) lalu antar musim pulang; dialog menara, fragmen
+  cerita, ending pulang ke pohon tua Hearthvale yang berbunga lagi.
+- Empat misi sampingan NPC per bioma (Mira, Tomas, Fenna, Sanna) kumpulkan
+  item, hadiah dunia hidup: jejak lebah, kincir berputar, tangga kebun,
+  lentera danau. Sepuluh Memories koleksi berpotongan lore, tidak wajib tamat.
+- Map diperluas dan dipadatkan di sepanjang rute, MC diperkecil saat gameplay,
+  kamera zoom roda mouse, peta layar penuh buka-tutup M/Tab, dialog NPC
+  terbukti muncul, Eira duduk di punggung Rowan, suara ambience prosedural
+  per bioma (angin, air, daun, burung, langkah, lonceng), cover dipentaskan
+  seakan promosi dari adegan build asli.
+- Uji headless end-to-end lolos: opening, dialog NPC, peta, zoom, naik rusa,
+  koleksi, satu misi sampingan penuh, empat babak + swap + rute, ending,
+  nol error, nol request eksternal.
+- Durasi: rantai utama kini lebih panjang dari build pagi (±3–6 menit);
+  angka resmi tidak diklaim sebelum dimainkan penuh manusia.

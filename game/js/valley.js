@@ -9,7 +9,7 @@
   };
 
   function groundQuad(scene, x, z, color) {
-    const g = new THREE.Mesh(new THREE.PlaneGeometry(118, 118), M(color, 1));
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(190, 190), M(color, 1));
     g.rotation.x = -Math.PI / 2; g.position.set(x, 0, z); g.receiveShadow = true; scene.add(g);
   }
   function patch(parent, x, z, r, color, y) {
@@ -149,10 +149,10 @@
 
   window.buildValley = function (scene) {
     // Biomes: spring SW, summer SE, winter NW, autumn NE. Centre village neutral.
-    groundQuad(scene, -59, 41, 0x69b84e);
-    groundQuad(scene, 59, 41, 0xd9b84e);
-    groundQuad(scene, -59, -77, 0xdfeaf2);
-    groundQuad(scene, 59, -77, 0xc96a34);
+    groundQuad(scene, -72, 52, 0x69b84e);
+    groundQuad(scene, 72, 52, 0xd9b84e);
+    groundQuad(scene, -72, -88, 0xdfeaf2);
+    groundQuad(scene, 72, -88, 0xc96a34);
     patch(scene, -14, 2, 26, 0xa8c686, 0.02); // neutral village green softens quadrant split
     for (let i = 0; i < 46; i++) {
       const q = i % 4, x = (q % 2 ? 1 : -1) * (8 + rand() * 96), z = (q < 2 ? 1 : -1) * (4 + rand() * 74) + (q < 2 ? 6 : -26);
@@ -297,12 +297,98 @@
     }
     ford.position.set(13, 0, 14); ford.visible = false; scene.add(ford);
 
+    // ---- Wider, denser valley: outer ring, route-side life, landmarks.
+    for (let i = 0; i < 90; i++) {
+      const q = i % 4, sx = q % 2 ? 1 : -1, sz = q < 2 ? 1 : -1;
+      const x = sx * (18 + rand() * 128), z = sz > 0 ? 58 - rand() * 78 : -18 - rand() * 112;
+      if (Math.abs(x - 12) < 9) continue;
+      tree(scene, x, z, 0x5a4030, [0x4e9e3e, 0x9ec84e, 0x3e6e7a, 0xe06a2c][q], 0.9 + rand() * 1.1, q === 2);
+    }
+    for (let i = 0; i < 26; i++) { // route lanterns along the main paths
+      const a = i / 26 * Math.PI * 2, x = Math.cos(a) * (34 + rand() * 55), z = -18 + Math.sin(a) * (34 + rand() * 48);
+      if (Math.abs(x - 12) < 8) continue;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 2.6, 6), M(0x5a4030));
+      post.position.set(x, 1.3, z); scene.add(post);
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.42, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0xffd98a, emissive: 0xcc8a2e, emissiveIntensity: 1.2 }));
+      lamp.position.set(x, 2.85, z); scene.add(lamp);
+      colliders.push({ x, z, r: 0.5 });
+    }
+    // Central old tree of Hearthvale + bloom that returns at the ending.
+    const heartTree = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.5, 7.5, 8), M(0x5a4030));
+    trunk.position.y = 3.75; trunk.castShadow = true; heartTree.add(trunk);
+    for (let i = 0; i < 5; i++) {
+      const b = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6 - i * 0.3, 0), M(i % 2 ? 0x6e7a4e : 0x7a8a52));
+      b.position.set(Math.sin(i * 2.4) * 1.8, 8 + i * 0.9, Math.cos(i * 2.4) * 1.8); b.castShadow = true; heartTree.add(b);
+    }
+    const heartBloom = new THREE.Group(); heartBloom.visible = false;
+    for (let i = 0; i < 42; i++) {
+      const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), M([0xf2a7c3, 0xffffff, 0xf2b13c, 0xe06a2c][i % 4]));
+      const a = rand() * 6.28; f.position.set(Math.cos(a) * (2 + rand() * 2.4), 7.4 + rand() * 3.4, Math.sin(a) * (2 + rand() * 2.4));
+      heartBloom.add(f);
+    }
+    heartTree.add(heartBloom);
+    heartTree.position.set(-16, 0, -2); scene.add(heartTree);
+    colliders.push({ x: -16, z: -2, r: 2.1 });
+    // Summer windmill (Tomas) — blades turn once his quest is done.
+    const mill = new THREE.Group();
+    const millBody = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 3, 9, 8), M(0xe8d3ae));
+    millBody.position.y = 4.5; millBody.castShadow = true; mill.add(millBody);
+    const millRoof = new THREE.Mesh(new THREE.ConeGeometry(3, 2.6, 8), M(0xb8502e));
+    millRoof.position.y = 10.2; mill.add(millRoof);
+    const millBlades = new THREE.Group();
+    for (let i = 0; i < 4; i++) {
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.7, 5.4, 0.16), M(0xf6ecd8));
+      blade.position.y = 2.7; const holder = new THREE.Group(); holder.rotation.z = i * Math.PI / 2;
+      holder.add(blade); millBlades.add(holder);
+    }
+    millBlades.position.set(0, 8.6, 2.9); mill.add(millBlades);
+    mill.position.set(72, 0, 18); mill.rotation.y = -0.5; scene.add(mill);
+    colliders.push({ x: 72, z: 18, r: 3.6 });
+    // Spring beehives (Mira).
+    for (const [hx, hz] of [[-40, 22], [-44, 27], [-36, 28]]) {
+      const hive = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 1.1, 1.7, 8), M(0xf2cf6e));
+      hive.position.set(hx, 0.85, hz); hive.castShadow = true; scene.add(hive);
+      colliders.push({ x: hx, z: hz, r: 1.2 });
+    }
+    // Frost lanterns reward row across the lake (Sanna), lit after her quest.
+    const lakeLanterns = new THREE.Group(); lakeLanterns.visible = false;
+    for (let i = 0; i < 6; i++) {
+      const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.5, 10, 8),
+        new THREE.MeshStandardMaterial({ color: 0xd8f2ff, emissive: 0x7ab8d8, emissiveIntensity: 1.6 }));
+      lamp.position.set(-36 + i * 5, 1.4, -34 + Math.sin(i * 1.4) * 3); lakeLanterns.add(lamp);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 1.4, 6), M(0x4c3a30));
+      post.position.set(lamp.position.x, 0.7, lamp.position.z); lakeLanterns.add(post);
+    }
+    scene.add(lakeLanterns);
+    // Orchard ladder viewpoint (Fenna reward) + amber scarf charm handled in main.
+    const ladder = new THREE.Group();
+    for (const dx of [-0.6, 0.6]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 5.4, 0.18), M(0x8a5f36));
+      rail.position.set(dx, 2.7, 0); ladder.add(rail);
+    }
+    for (let i = 0; i < 7; i++) {
+      const rung = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.16, 0.16), M(0xa8743e));
+      rung.position.y = 0.6 + i * 0.72; ladder.add(rung);
+    }
+    const platform = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.3, 3), M(0x8a5f36));
+    platform.position.y = 5.5; ladder.add(platform);
+    ladder.position.set(38, 0, -44); ladder.visible = false; scene.add(ladder);
+
     const npcs = [
       npc(scene, -18, 2, 0x8a4a6e, 0xb83a2e, 0.8),
       npc(scene, -24, -10, 0x3f6e8a, 0xf2b13c, -0.6),
     ];
-    npcs[0].lines = ['Keeper… you came back.', 'The orchard froze in autumn. Please, set the seasons right.'];
-    npcs[1].lines = ['Our wheat wears autumn leaves.', 'When summer comes home, the river stones will rise.'];
+    npcs[0].name = 'Mara'; npcs[0].lines = ['Keeper… you came back to Hearthvale.', 'The orchard froze in autumn. Please, set the seasons right.'];
+    npcs[1].name = 'Tovin'; npcs[1].lines = ['Our wheat wears autumn leaves.', 'When summer comes home, the river stones will rise.'];
+    const questNpcs = [
+      Object.assign(npc(scene, -40, 18, 0xf2b13c, 0x7ec850, 0.9), { id: 'quest_spring_bells', name: 'Mira' }),
+      Object.assign(npc(scene, 66, 14, 0xd98a2e, 0xf2cf6e, -0.7), { id: 'quest_summer_mill', name: 'Tomas' }),
+      Object.assign(npc(scene, 34, -40, 0xb83a2e, 0xe06a2c, 0.5), { id: 'quest_autumn_table', name: 'Fenna' }),
+      Object.assign(npc(scene, -12, -26, 0x3f6e8a, 0xbcd9ea, -0.4), { id: 'quest_winter_lights', name: 'Sanna' }),
+    ];
+    questNpcs.forEach(n => npcs.push(n));
 
     const moteGeo = new THREE.BufferGeometry(); const pos = [];
     for (let i = 0; i < 360; i++) pos.push((rand() - 0.5) * 190, rand() * 24 + 1, 46 - rand() * 150);
@@ -312,7 +398,7 @@
 
     return {
       towers, colliders, overlays, flowers, lake, icePath, leafBridge, plantBridge, ford,
-      npcs, motes, smokePuffs, SEASON,
+      npcs, motes, smokePuffs, SEASON, heartTree, heartBloom, millBlades, lakeLanterns, ladder,
       riverX: z => 12 + Math.sin(((52 - z) / 6.4) * 0.55) * 5,
     };
   };
